@@ -2,8 +2,10 @@
 //
 // To add a recipe: add an entry to RECIPES (the key is its URL slug).
 // To plan a week: add an entry to WEEKS with the Monday date and a recipe slug per day.
-// Optional "methods" adds a cook-method switch to a recipe card: each entry has a
-// "label" and may override "time", "ingredients" and "steps" (omitted fields use the recipe's own).
+// Optional "methods" (two or more) adds a cook-method switch to a recipe card. Each entry has a
+// "key" (never change it once published, like a slug) and a "label", and may override "time",
+// "ingredients" and "steps"; omitted fields use the recipe's own. The first method is the
+// default, and Recipe Box tiles show the recipe's own time.
 // Optional "source" credits where a recipe came from. Plain text only; the page handles escaping.
 
 window.RECIPES = {
@@ -649,8 +651,9 @@ window.RECIPES = {
     time: "10 min prep · 7–8 hours on low or 4–5 hours on high",
     tags: ["beef", "slow cooker", "instant pot"],
     methods: [
-      { label: "Slow cooker" },
+      { key: "slow-cooker", label: "Slow cooker" },
       {
+        key: "instant-pot",
         label: "Instant Pot",
         time: "35 min at high pressure · 15 min natural release",
         ingredients: [
@@ -880,6 +883,6 @@ window.WEEKS = [
       sun: "leftover-buffet"
     },
     shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 1 head garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing. Pantry staples assumed on hand: butter (Monday’s sauce and Wednesday’s green beans), flour, olive oil, salt, pepper, Italian seasoning, cumin, chili powder, oregano, paprika and garlic powder.",
-    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low, or switch the recipe to Instant Pot and start it about 1½ hours before dinner. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
+    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low, or switch the recipe to Instant Pot for a same-day version. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
   }
 ];
