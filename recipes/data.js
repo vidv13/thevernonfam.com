@@ -5,7 +5,8 @@
 // Optional "methods" (two or more) adds a cook-method switch to a recipe card. Each entry has a
 // "key" (never change it once published, like a slug) and a "label", and may override "time",
 // "ingredients" and "steps"; omitted fields use the recipe's own. The first method is the
-// default, and Recipe Box tiles show the recipe's own time.
+// default, and Recipe Box tiles show the recipe's own time. Recipe Box search matches every
+// method's ingredients. A single-entry list applies its overrides without showing a switch.
 // Optional "source" credits where a recipe came from. Plain text only; the page handles escaping.
 
 window.RECIPES = {

@@ -118,10 +118,14 @@
 
   // ---------- cook methods ----------
   // A recipe may list "methods" (e.g. slow cooker / Instant Pot). The chosen method is a
-  // per-recipe preference, shared by every card showing that recipe. Methods are identified
-  // by their "key", so reordering them in data.js never remaps saved choices or checkmarks.
+  // per-recipe preference, shared by every card showing that recipe. The saved choice is stored
+  // by method "key", so reordering methods in data.js never changes which method is shown.
+  // Checkmarks are keyed too, except the first (default) method's, which use the card's plain
+  // scope: changing which method is first moves those checkmarks, so keep the default first.
 
-  var methodPicks = {}; // in-memory copy, so the switch still works if storage is blocked
+  // In-memory copy of each pick, used only when storage has none (e.g. storage is blocked),
+  // so the switch still works there without hiding changes made in another tab.
+  var methodPicks = Object.create(null);
 
   function methodStoreKey(slug) {
     return "method:" + slug;
@@ -131,7 +135,8 @@
   function selectedMethod(slug) {
     var methods = RECIPES[slug].methods || [];
     if (!methods.length) return null;
-    var key = slug in methodPicks ? methodPicks[slug] : store.get(methodStoreKey(slug), null);
+    var stored = store.get(methodStoreKey(slug), null);
+    var key = stored != null ? stored : methodPicks[slug];
     return methods.filter(function (method) { return method.key === key; })[0] || methods[0];
   }
 
