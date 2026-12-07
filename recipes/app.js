@@ -447,5 +447,51 @@
     if (i >= 0 && i < days.length) location.hash = "#/week/" + app.dataset.week + "/" + days[i];
   }, { passive: true });
 
+  // ---------- update check ----------
+  // GitHub Pages lets browsers reuse files for up to 10 minutes (a home-screen app can hold them
+  // longer), so a refresh may still show an old version. Remember the files this page loaded, then
+  // ask the server for its current copies on load, when the tab comes back, and every 5 minutes.
+  // Those fetches also refresh the browser's cache, so tapping the banner loads the latest.
+
+  var UPDATE_FILES = ["data.js", "app.js", "style.css"];
+  var UPDATE_EVERY_MS = 5 * 60 * 1000;
+  var loadedVersion = null;
+
+  function fetchVersion(cacheMode) {
+    return Promise.all(UPDATE_FILES.map(function (file) {
+      return fetch(file, { cache: cacheMode }).then(function (res) {
+        if (!res.ok) throw new Error(file + " " + res.status);
+        return res.text();
+      });
+    })).then(function (texts) { return texts.join("\n"); });
+  }
+
+  function showUpdateBanner() {
+    if (document.getElementById("update-bar")) return;
+    var bar = document.createElement("button");
+    bar.id = "update-bar";
+    bar.className = "update-bar";
+    bar.textContent = "Recipes updated — tap to refresh";
+    bar.addEventListener("click", function () { location.reload(); });
+    document.body.appendChild(bar);
+  }
+
+  function checkForUpdate() {
+    if (loadedVersion === null || document.hidden) return;
+    fetchVersion("no-cache").then(function (latest) {
+      if (latest !== loadedVersion) showUpdateBanner();
+    }).catch(function () { /* offline or server hiccup: try again later */ });
+  }
+
+  if (window.fetch && window.Promise) {
+    // "force-cache" returns the copies the browser already has, i.e. what this page is running.
+    fetchVersion("force-cache").then(function (version) {
+      loadedVersion = version;
+      checkForUpdate();
+    }).catch(function () { /* no update check this visit */ });
+    document.addEventListener("visibilitychange", checkForUpdate);
+    setInterval(checkForUpdate, UPDATE_EVERY_MS);
+  }
+
   route();
 })();
