@@ -582,6 +582,202 @@ window.RECIPES = {
       "Transfer to a heatproof bowl and let cool 1 hour before serving. Or cover and refrigerate; bring to room temperature before serving.",
       "Transfer to a sauceboat and pass at the table."
     ]
+  },
+
+  "creamy-chicken-broccoli-pasta": {
+    title: "Creamy Chicken & Broccoli Pasta",
+    time: "30 minutes",
+    tags: ["chicken", "pasta", "skillet"],
+    ingredients: [
+      "2½ lb chicken breast, diced",
+      "2 lb broccoli florets",
+      "24 oz whole-grain pasta",
+      "3 cloves garlic, minced",
+      "2 tbsp olive oil",
+      "2 tbsp butter",
+      "3 tbsp flour",
+      "2 cups milk",
+      "1 cup chicken broth",
+      "1 cup grated Parmesan",
+      "1 tsp Italian seasoning",
+      "Salt and pepper"
+    ],
+    steps: [
+      "Cook pasta according to package directions. Add broccoli to the pasta water during the last 3 minutes. Drain.",
+      "Season chicken with Italian seasoning, salt and pepper.",
+      "Heat olive oil in a large skillet. Cook chicken 7–10 minutes, until cooked through (165°F). Remove from skillet.",
+      "Melt butter in the skillet and add garlic. Stir in flour and cook 1 minute.",
+      "Gradually whisk in milk and broth. Simmer until thickened.",
+      "Stir in Parmesan until melted.",
+      "Add chicken, pasta and broccoli. Toss everything together and serve."
+    ],
+    note: "Set aside your chicken and broccoli before tossing with the sauce if you want to measure them plain. Count Parmesan under your plan; pasta is for the family."
+  },
+
+  "turkey-black-bean-burrito-bowls": {
+    title: "Turkey & Black Bean Burrito Bowls",
+    time: "25 minutes · build your own",
+    tags: ["turkey", "skillet"],
+    ingredients: [
+      "1½ lb ground turkey",
+      "2 cans black beans, drained",
+      "1 can corn, drained",
+      "2 cups uncooked rice",
+      "2 packets taco seasoning",
+      "¾ cup water",
+      "Shredded Mexican cheese",
+      "Butter lettuce",
+      "Salsa",
+      "Plain Greek yogurt",
+      "Avocado, if available"
+    ],
+    steps: [
+      "Cook rice according to package directions.",
+      "Brown ground turkey in a large skillet until fully cooked (165°F).",
+      "Add taco seasoning, water, black beans and corn.",
+      "Simmer 5–8 minutes.",
+      "Set out rice, turkey mixture, lettuce, cheese, salsa, yogurt and avocado.",
+      "Everyone assembles their own bowl."
+    ],
+    note: "Build yours on lettuce with turkey, salsa and Greek yogurt. Count beans, corn, cheese and avocado under your plan; rice is for the family."
+  },
+
+  "slow-cooker-beef-stroganoff": {
+    title: "Slow Cooker Beef Stroganoff with Egg Noodles & Green Beans",
+    time: "10 min prep · 7–8 hours on low or 4–5 hours on high",
+    tags: ["beef", "slow cooker"],
+    ingredients: [
+      "3 lb beef stew meat",
+      "16 oz sliced mushrooms",
+      "1 large onion, diced",
+      "3 cloves garlic, minced",
+      "2 cups beef broth",
+      "2 tbsp Worcestershire sauce",
+      "1 tbsp Dijon mustard",
+      "1 tsp paprika",
+      "1 tsp salt",
+      "½ tsp black pepper",
+      "3 tbsp cornstarch",
+      "1 cup sour cream or plain Greek yogurt",
+      "24 oz egg noodles",
+      "2 lb green beans",
+      "Butter, salt and pepper for the green beans"
+    ],
+    steps: [
+      "Place beef, mushrooms, onion, garlic, broth, Worcestershire sauce, mustard and seasonings in the slow cooker.",
+      "Cook on low 7–8 hours or high 4–5 hours, until beef is tender.",
+      "Thirty minutes before dinner, mix cornstarch with ¼ cup cold water and stir into the slow cooker. Set to high and let the sauce thicken.",
+      "Cook egg noodles according to package directions.",
+      "Steam or sauté green beans and season with butter, salt and pepper.",
+      "Turn off the slow cooker and stir in sour cream or Greek yogurt.",
+      "Serve stroganoff over egg noodles with green beans on the side."
+    ],
+    note: "Use Greek yogurt rather than sour cream for a leaner sauce, and measure your beef with the mushrooms and green beans. Egg noodles are for the family."
+  },
+
+  "turkey-white-bean-chili": {
+    title: "Turkey & White Bean Chili with Cornbread",
+    time: "30–35 minutes · one pot plus cornbread",
+    tags: ["turkey", "soup"],
+    ingredients: [
+      "1½ lb ground turkey",
+      "3 cans white beans, drained",
+      "1 can corn, drained",
+      "2 cans diced green chiles",
+      "1 onion, diced",
+      "3 cloves garlic, minced",
+      "6 cups chicken broth",
+      "2 tsp cumin",
+      "1 tsp chili powder",
+      "1 tsp oregano",
+      "½ tsp paprika",
+      "Salt and pepper",
+      "½ cup plain Greek yogurt",
+      "1 box cornbread mix, plus ingredients listed on the package"
+    ],
+    steps: [
+      "Heat the oven and prepare cornbread according to package directions.",
+      "Brown ground turkey and onion in a large soup pot until turkey is fully cooked (165°F).",
+      "Add garlic and seasonings. Cook 1 minute.",
+      "Add white beans, corn, green chiles and chicken broth.",
+      "Bring to a boil, then reduce heat and simmer 20 minutes.",
+      "Mash some of the beans against the side of the pot to thicken the chili.",
+      "Remove from heat and stir in Greek yogurt.",
+      "Serve with cornbread."
+    ],
+    note: "Count beans and corn under your plan; cornbread is for the family."
+  },
+
+  "honey-dijon-sheet-pan-chicken": {
+    title: "Honey Dijon Sheet Pan Chicken with Sweet Potatoes & Brussels Sprouts",
+    time: "40 minutes · two sheet pans",
+    tags: ["chicken", "oven"],
+    ingredients: [
+      "2½ lb boneless chicken breasts or thighs",
+      "3 lb sweet potatoes",
+      "2 lb Brussels sprouts",
+      "4 tbsp olive oil, divided",
+      "3 tbsp Dijon mustard",
+      "3 tbsp honey",
+      "1 tbsp lemon juice or apple cider vinegar",
+      "1 tsp garlic powder",
+      "1 tsp paprika",
+      "Salt and pepper"
+    ],
+    steps: [
+      "Heat oven to 425°F.",
+      "Cut sweet potatoes into ¾-inch cubes. Trim and halve Brussels sprouts.",
+      "Toss sweet potatoes with 2 tbsp olive oil, paprika, salt and pepper.",
+      "Spread sweet potatoes on a baking sheet and roast 15 minutes.",
+      "Mix honey, Dijon mustard, lemon juice, 1 tbsp olive oil and garlic powder.",
+      "Coat chicken with the honey Dijon mixture.",
+      "Toss Brussels sprouts with the remaining 1 tbsp olive oil, salt and pepper.",
+      "After 15 minutes, flip the sweet potatoes and add the Brussels sprouts. Place chicken on a separate baking sheet.",
+      "Roast everything another 20–25 minutes, until vegetables are tender and chicken reaches 165°F. Thicker chicken breasts may take longer."
+    ],
+    note: "Set aside your chicken before coating if you want it plain. Measure it with the Brussels sprouts; count honey under your plan. Sweet potatoes are for the family."
+  },
+
+  "homemade-pizza-night": {
+    title: "Homemade Pizza Night with Side Salad",
+    time: "30–40 minutes · makes 3 large pizzas",
+    tags: ["pizza", "oven"],
+    ingredients: [
+      "Pizza dough for 3 large pizzas",
+      "1 jar pizza sauce",
+      "4 cups shredded mozzarella",
+      "1 package pepperoni",
+      "Bell peppers",
+      "Onion",
+      "Any other toppings you like",
+      "Salad: butter lettuce, cherry tomatoes and cucumber",
+      "Salad dressing"
+    ],
+    steps: [
+      "Heat oven according to the pizza dough package, generally 425–450°F.",
+      "Divide and stretch dough onto lightly greased baking sheets or pizza pans.",
+      "Spread pizza sauce over each crust.",
+      "Sprinkle with mozzarella and add toppings.",
+      "Bake according to dough instructions, generally 12–18 minutes, until the crust is golden and cheese is bubbling.",
+      "Make a side salad with lettuce, tomatoes and cucumber while the pizzas bake.",
+      "Let pizzas cool 5 minutes before slicing."
+    ],
+    note: "Pizza is for the family. Plan a lean protein for yourself, and fill up on the salad with a measured amount of dressing."
+  },
+
+  "leftover-buffet": {
+    title: "Leftover Buffet",
+    time: "Everyone chooses",
+    tags: ["leftovers"],
+    ingredients: [
+      "The week’s remaining leftovers that are still within their safe storage window"
+    ],
+    steps: [
+      "Pull out the week’s leftovers that are still within their safe storage period (about 3–4 days).",
+      "Reheat each dish to 165°F.",
+      "Set everything out and let everyone choose."
+    ],
+    note: "Pick a leftover that fits your plan, or measure your portions from a few dishes."
   }
 };
 
@@ -632,5 +828,19 @@ window.WEEKS = [
     },
     shopping: "No dinner Thursday: it’s Thanksgiving, and Friday uses 3 cups of the leftover turkey. Meat: 2½ lb chicken breast, 2 lb lean ground beef, 4–5 lb pork shoulder and 2½–3 lb Italian sausage. Produce: 5 onions, garlic, 4 bell peppers, romaine, 3 tomatoes, 3 lb sweet potatoes, 3 lb baby potatoes, 2 lb green beans, 2 lb broccoli florets, a lime and fruit. Plus 2 bags frozen broccoli, 4 cups white rice, about 13 cups chicken broth, 2 cans black beans, 3 cans white beans, 2 cans green chiles, a can of corn, an 8 oz can of tomato sauce, 1½ cups Greek yogurt, cheddar, Mexican cheese, 4 oz cream cheese, salsa, 2 taco seasoning packets, barbecue sauce, tortillas, 8 buns and cornbread. Optional: Parmesan and avocado.",
     tip: "Sunday: dice Monday’s onion, cut the chicken, wash Tuesday’s lettuce and tomatoes, and check the pork shoulder is thawed. Tuesday night: mix the pork rub and slice the slow-cooker onion. Friday: shred the leftover turkey and chop Saturday’s vegetables."
+  },
+  {
+    start: "2026-12-07",
+    days: {
+      mon: "creamy-chicken-broccoli-pasta",
+      tue: "turkey-black-bean-burrito-bowls",
+      wed: "slow-cooker-beef-stroganoff",
+      thu: "turkey-white-bean-chili",
+      fri: "honey-dijon-sheet-pan-chicken",
+      sat: "homemade-pizza-night",
+      sun: "leftover-buffet"
+    },
+    shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 1 head garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing. Pantry staples assumed on hand: butter (Monday’s sauce and Wednesday’s green beans), flour, olive oil, salt, pepper, Italian seasoning, cumin, chili powder, oregano, paprika and garlic powder.",
+    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
   }
 ];
