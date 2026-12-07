@@ -73,8 +73,9 @@
       try { var v = localStorage.getItem("tvf-recipes:" + k); return v ? JSON.parse(v) : def; }
       catch (e) { return def; }
     },
+    // Returns false if the value couldn't be saved (storage blocked or full).
     set: function (k, v) {
-      try { localStorage.setItem("tvf-recipes:" + k, JSON.stringify(v)); } catch (e) { /* ignore */ }
+      try { localStorage.setItem("tvf-recipes:" + k, JSON.stringify(v)); return true; } catch (e) { return false; }
     },
     del: function (k) {
       try { localStorage.removeItem("tvf-recipes:" + k); } catch (e) { /* ignore */ }
@@ -118,10 +119,10 @@
 
   // ---------- cook methods ----------
   // A recipe may list "methods" (e.g. slow cooker / Instant Pot). The chosen method is a
-  // per-recipe preference, shared by every card showing that recipe. The saved choice is stored
-  // by method "key", so reordering methods in data.js never changes which method is shown.
-  // Checkmarks are keyed too, except the first (default) method's, which use the card's plain
-  // scope: changing which method is first moves those checkmarks, so keep the default first.
+  // per-recipe preference, shared by every card showing that recipe. A saved choice is stored by
+  // method "key", so reordering methods in data.js never changes a saved choice. With no saved
+  // choice the first method is shown, and its checkmarks use the card's plain scope (other
+  // methods' scopes are keyed), so keep the default method first.
 
   // In-memory copy of each pick, used only when storage has none (e.g. storage is blocked),
   // so the switch still works there without hiding changes made in another tab.
@@ -142,7 +143,8 @@
 
   function selectMethod(slug, key) {
     methodPicks[slug] = key;
-    store.set(methodStoreKey(slug), key);
+    // If saving fails (e.g. storage is full), clear any older saved pick so it can't hide this one.
+    if (!store.set(methodStoreKey(slug), key)) store.del(methodStoreKey(slug));
   }
 
   // Time, ingredients and steps for a method; any field it omits falls back to the recipe's own.
