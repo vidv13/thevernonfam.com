@@ -672,12 +672,12 @@ window.RECIPES = {
       "Turn off the slow cooker and stir in sour cream or Greek yogurt.",
       "Serve stroganoff over egg noodles with green beans on the side."
     ],
-    note: "Start it in the morning if cooking on low. Use Greek yogurt rather than sour cream for a leaner sauce, and measure your beef with the mushrooms and green beans. Egg noodles are for the family."
+    note: "Use Greek yogurt rather than sour cream for a leaner sauce, and measure your beef with the mushrooms and green beans. Egg noodles are for the family."
   },
 
   "turkey-white-bean-chili": {
     title: "Turkey & White Bean Chili with Cornbread",
-    time: "30–35 minutes · one pot",
+    time: "30–35 minutes · one pot plus cornbread",
     tags: ["turkey", "soup"],
     ingredients: [
       "1½ lb ground turkey",
@@ -735,7 +735,7 @@ window.RECIPES = {
       "After 15 minutes, flip the sweet potatoes and add the Brussels sprouts. Place chicken on a separate baking sheet.",
       "Roast everything another 20–25 minutes, until vegetables are tender and chicken reaches 165°F. Thicker chicken breasts may take longer."
     ],
-    note: "Set aside your chicken before coating if you want it plain, and season it with Dijon, garlic powder and paprika instead. Measure it with the Brussels sprouts; count honey under your plan. Sweet potatoes are for the family."
+    note: "Set aside your chicken before coating if you want it plain. Measure it with the Brussels sprouts; count honey under your plan. Sweet potatoes are for the family."
   },
 
   "homemade-pizza-night": {
@@ -767,17 +767,17 @@ window.RECIPES = {
 
   "leftover-buffet": {
     title: "Leftover Buffet",
-    time: "15–20 minutes · everyone chooses",
+    time: "Everyone chooses",
     tags: ["leftovers"],
     ingredients: [
       "The week’s remaining leftovers that are still within their safe storage window"
     ],
     steps: [
-      "Pull out the week’s leftovers that are still within 3–4 days of cooking.",
+      "Pull out the week’s leftovers that are still within their safe storage period (about 3–4 days).",
       "Reheat each dish to 165°F.",
       "Set everything out and let everyone choose."
     ],
-    note: "Freeze any leftovers earlier in the week that won’t be eaten within 3–4 days. Pick a leftover that fits your plan, or measure your portions from a few dishes."
+    note: "Pick a leftover that fits your plan, or measure your portions from a few dishes."
   }
 };
 
@@ -840,7 +840,7 @@ window.WEEKS = [
       sat: "homemade-pizza-night",
       sun: "leftover-buffet"
     },
-    shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 2 heads garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing.",
-    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Whoever cooks cleans up the kitchen!"
+    shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 1 head garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing. Pantry staples assumed on hand: butter (Monday’s sauce and Wednesday’s green beans), flour, olive oil, salt, pepper, Italian seasoning, cumin, chili powder, oregano, paprika and garlic powder.",
+    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
   }
 ];
