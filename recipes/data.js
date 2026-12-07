@@ -2,6 +2,11 @@
 //
 // To add a recipe: add an entry to RECIPES (the key is its URL slug).
 // To plan a week: add an entry to WEEKS with the Monday date and a recipe slug per day.
+// Optional "methods" (two or more) adds a cook-method switch to a recipe card. Each entry has a
+// "key" (never change it once published, like a slug) and a "label", and may override "time",
+// "ingredients" and "steps"; omitted fields use the recipe's own. The first method is the
+// default, and Recipe Box tiles show the recipe's own time. Recipe Box search matches every
+// method's ingredients. A single-entry list applies its overrides without showing a switch.
 // Optional "source" credits where a recipe came from. Plain text only; the page handles escaping.
 
 window.RECIPES = {
@@ -643,9 +648,47 @@ window.RECIPES = {
   },
 
   "slow-cooker-beef-stroganoff": {
-    title: "Slow Cooker Beef Stroganoff with Egg Noodles & Green Beans",
+    title: "Beef Stroganoff with Egg Noodles & Green Beans",
     time: "10 min prep · 7–8 hours on low or 4–5 hours on high",
-    tags: ["beef", "slow cooker"],
+    tags: ["beef", "slow cooker", "instant pot"],
+    methods: [
+      { key: "slow-cooker", label: "Slow cooker" },
+      {
+        key: "instant-pot",
+        label: "Instant Pot",
+        time: "35 min at high pressure · 15 min natural release",
+        ingredients: [
+          "3 lb beef stew meat",
+          "16 oz sliced mushrooms",
+          "1 large onion, diced",
+          "3 cloves garlic, minced",
+          "2 cups beef broth",
+          "2 tbsp olive oil",
+          "2 tbsp Worcestershire sauce",
+          "1 tbsp Dijon mustard",
+          "1 tsp paprika",
+          "1 tsp salt",
+          "½ tsp black pepper",
+          "3 tbsp cornstarch",
+          "¼ cup cold water",
+          "1 cup sour cream or plain Greek yogurt",
+          "24 oz egg noodles",
+          "2 lb green beans"
+        ],
+        steps: [
+          "Set the Instant Pot to Sauté. Add olive oil and brown the beef in batches. Remove and set aside.",
+          "Add onions and mushrooms. Sauté 3–4 minutes. Add garlic and cook another minute.",
+          "Pour in the beef broth, scraping the bottom thoroughly to prevent a burn warning.",
+          "Return the beef to the pot. Add Worcestershire sauce, Dijon mustard, paprika, salt and pepper.",
+          "Secure the lid and cook on high pressure for 35 minutes.",
+          "Allow a 15-minute natural pressure release, then carefully release any remaining pressure.",
+          "Meanwhile, cook the egg noodles separately and prepare the green beans.",
+          "Set the Instant Pot back to Sauté. Mix cornstarch with cold water, stir into the beef mixture and simmer 2–3 minutes until thickened.",
+          "Turn off the Instant Pot. Stir in the sour cream or Greek yogurt until creamy.",
+          "Serve over egg noodles with green beans on the side."
+        ]
+      }
+    ],
     ingredients: [
       "3 lb beef stew meat",
       "16 oz sliced mushrooms",
@@ -841,6 +884,6 @@ window.WEEKS = [
       sun: "leftover-buffet"
     },
     shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 1 head garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing. Pantry staples assumed on hand: butter (Monday’s sauce and Wednesday’s green beans), flour, olive oil, salt, pepper, Italian seasoning, cumin, chili powder, oregano, paprika and garlic powder.",
-    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
+    tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low, or switch the recipe to Instant Pot for a same-day version. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
   }
 ];
