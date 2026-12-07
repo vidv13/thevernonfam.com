@@ -120,10 +120,18 @@
 
   function recipeCard(slug, opts) {
     var r = RECIPES[slug];
-    var scope = opts.scope;
+    // Optional cook-method switch (e.g. slow cooker / Instant Pot). Each method can
+    // override time, ingredients and steps, and keeps its own checkmarks.
+    var methods = r.methods || [];
+    var mi = methods.length ? Math.min(+store.get("method:" + slug, 0) || 0, methods.length - 1) : 0;
+    var m = methods[mi] || {};
+    var time = m.time || r.time;
+    var ingredients = m.ingredients || r.ingredients;
+    var steps = m.steps || r.steps;
+    var scope = mi ? opts.scope + ":m" + mi : opts.scope;
     var st = store.get(scope, { ing: [], step: [] });
     var firstOpen = -1;
-    for (var i = 0; i < r.steps.length; i++) {
+    for (var i = 0; i < steps.length; i++) {
       if (st.step.indexOf(i) < 0) { firstOpen = i; break; }
     }
 
@@ -131,7 +139,7 @@
     h += '<div class="card-top">';
     if (opts.kicker) h += '<div class="kicker">' + esc(opts.kicker) + "</div>";
     h += "<h2>" + (opts.link ? '<a href="#/r/' + esc(slug) + '">' + esc(r.title) + "</a>" : esc(r.title)) + "</h2>";
-    if (r.time) h += '<p class="meta">' + esc(r.time) + "</p>";
+    if (time) h += '<p class="meta">' + esc(time) + "</p>";
     if (r.source) h += '<p class="meta"><i>' + esc(r.source) + "</i></p>";
     if (r.tags && r.tags.length) {
       h += '<div class="tags">' + r.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>";
@@ -141,20 +149,28 @@
     }
     h += "</div>";
 
+    if (methods.length > 1) {
+      h += '<div class="methods" role="group" aria-label="Cook method">';
+      methods.forEach(function (mm, j) {
+        h += '<button class="chip" data-act="method" data-slug="' + esc(slug) + '" data-m="' + j + '" aria-pressed="' + (j === mi) + '">' + esc(mm.label) + "</button>";
+      });
+      h += "</div>";
+    }
+
     h += '<div class="tools">';
     h += '<button class="chip" data-act="wake" aria-pressed="' + wake.on + '">☀︎ Keep screen on</button>';
     h += '<button class="chip" data-act="big" aria-pressed="' + store.get("big", false) + '">A+ Bigger text</button>';
     h += "</div>";
 
-    h += '<div class="cols"><section><h3>Ingredients <span class="count">' + st.ing.length + "/" + r.ingredients.length + "</span></h3><ul class=\"check\">";
-    r.ingredients.forEach(function (ing, i) {
+    h += '<div class="cols"><section><h3>Ingredients <span class="count">' + st.ing.length + "/" + ingredients.length + "</span></h3><ul class=\"check\">";
+    ingredients.forEach(function (ing, i) {
       var done = st.ing.indexOf(i) >= 0;
       h += '<li class="' + (done ? "done" : "") + '"><button data-act="ing" data-i="' + i + '" aria-pressed="' + done + '"><span class="box"></span><span class="txt">' + esc(ing) + "</span></button></li>";
     });
     h += "</ul></section>";
 
-    h += "<section><h3>Directions <span class=\"count\">" + st.step.length + "/" + r.steps.length + "</span></h3><ol class=\"steps\">";
-    r.steps.forEach(function (s, i) {
+    h += "<section><h3>Directions <span class=\"count\">" + st.step.length + "/" + steps.length + "</span></h3><ol class=\"steps\">";
+    steps.forEach(function (s, i) {
       var done = st.step.indexOf(i) >= 0;
       var cls = done ? "done" : (i === firstOpen ? "current" : "");
       h += '<li class="' + cls + '"><button data-act="step" data-i="' + i + '" aria-pressed="' + done + '"><span class="num">' + (i + 1) + '</span><span class="txt">' + esc(s) + "</span></button></li>";
@@ -333,6 +349,9 @@
       rerender();
     } else if (act === "reset") {
       store.del(scope);
+      rerender();
+    } else if (act === "method") {
+      store.set("method:" + b.dataset.slug, +b.dataset.m);
       rerender();
     } else if (act === "cooked") {
       store.set(b.dataset.key, !store.get(b.dataset.key, false));
