@@ -456,26 +456,30 @@
   // only succeeds later (e.g. opened offline) after another tab refreshed the cache, the snapshot
   // already holds the new files and this visit misses the banner.
 
-  var WATCHED_FILES = ["data.js", "app.js", "style.css"]; // keep in step with what index.html loads
   var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+  var UPDATE_CHECK_TIMEOUT_MS = 20 * 1000;
+  // The page's own stylesheets and scripts (style.css, data.js, app.js), read from index.html so a
+  // file added there is watched too. Other-site URLs are skipped.
+  var WATCHED_FILES = Array.prototype.map.call(
+    document.querySelectorAll('link[rel="stylesheet"][href], script[src]'),
+    function (el) { return el.getAttribute("href") || el.getAttribute("src"); }
+  ).filter(function (url) { return !/^([a-z]+:)?\/\//i.test(url); });
+
   var loadedSnapshot = null;
+  var snapshotPending = null;
+  var checking = false;
   var bannerShown = false;
 
-  var UPDATE_CHECK_TIMEOUT_MS = 20 * 1000;
-
-  function fetchSnapshot(cacheMode) {
-    var files = Promise.all(WATCHED_FILES.map(function (file) {
-      return fetch(file, { cache: cacheMode }).then(function (res) {
-        if (!res.ok) throw new Error(file + " " + res.status);
-        return res.text();
-      });
-    }));
-    // Give up on a stalled connection so the one-at-a-time guards below always release.
+  // Settles like `promise`, or rejects after `ms` and calls onTimeout (used to cancel the requests).
+  function withTimeout(promise, ms, onTimeout) {
     return new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () { reject(new Error("update check timed out")); }, UPDATE_CHECK_TIMEOUT_MS);
-      files.then(function (texts) {
+      var timer = setTimeout(function () {
+        onTimeout();
+        reject(new Error("update check timed out"));
+      }, ms);
+      promise.then(function (value) {
         clearTimeout(timer);
-        resolve(texts.join("\n"));
+        resolve(value);
       }, function (err) {
         clearTimeout(timer);
         reject(err);
@@ -483,7 +487,20 @@
     });
   }
 
-  var snapshotPending = null;
+  function fetchSnapshot(cacheMode) {
+    // Cancel a stalled connection so the one-at-a-time guards below always release.
+    var controller = window.AbortController ? new window.AbortController() : null;
+    var texts = Promise.all(WATCHED_FILES.map(function (file) {
+      return fetch(file, { cache: cacheMode, signal: controller && controller.signal }).then(function (res) {
+        if (!res.ok) throw new Error(file + " " + res.status);
+        return res.text();
+      });
+    }));
+    return withTimeout(texts, UPDATE_CHECK_TIMEOUT_MS, function () {
+      if (controller) controller.abort();
+    }).then(function (all) { return all.join("\n"); });
+  }
+
   function ensureLoadedSnapshot() {
     // "force-cache" reads the copies the browser cached when it loaded this page. One read at a time,
     // and a failed read (e.g. opened offline) is retried by the next check.
@@ -491,7 +508,6 @@
     if (!snapshotPending) {
       snapshotPending = fetchSnapshot("force-cache").then(function (snapshot) {
         loadedSnapshot = snapshot;
-        snapshotPending = null;
       }, function (err) {
         snapshotPending = null;
         throw err;
@@ -509,14 +525,17 @@
     document.body.appendChild(banner);
   }
 
-  var checking = false;
+  function compareWithServer() {
+    return fetchSnapshot("no-cache").then(function (latestSnapshot) {
+      if (latestSnapshot !== loadedSnapshot) showUpdateBanner();
+    });
+  }
+
   function checkForUpdate() {
     if (bannerShown || checking || document.hidden) return;
     checking = true; // one check at a time, so a slow check can't overlap the next one
-    ensureLoadedSnapshot().then(function () { return fetchSnapshot("no-cache"); }).then(function (latestSnapshot) {
-      checking = false;
-      if (latestSnapshot !== loadedSnapshot && !bannerShown) showUpdateBanner();
-    }).catch(function () { checking = false; /* offline or server hiccup: the next check tries again */ });
+    function done() { checking = false; } // offline or server hiccup: the next check tries again
+    ensureLoadedSnapshot().then(compareWithServer).then(done, done);
   }
 
   if (window.fetch && window.Promise) {
