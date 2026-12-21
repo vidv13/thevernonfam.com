@@ -447,5 +447,118 @@
     if (i >= 0 && i < days.length) location.hash = "#/week/" + app.dataset.week + "/" + days[i];
   }, { passive: true });
 
+  // ---------- update check ----------
+  // GitHub Pages lets browsers reuse files for up to 10 minutes (a home-screen app can hold them
+  // longer), so a refresh may still show an old version. Take a snapshot of the files this page
+  // loaded, then compare it with the server's current copies on load, when the tab comes back, and
+  // every 5 minutes. Those fetches also refresh the browser's cache, so tapping the banner loads the
+  // latest. Best effort: if the browser has already dropped its cached copies, or the first snapshot
+  // only succeeds later (e.g. opened offline) after another tab refreshed the cache, the snapshot
+  // already holds the new files and this visit misses the banner.
+
+  var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+  var UPDATE_CHECK_TIMEOUT_MS = 20 * 1000;
+  var watchedFiles = []; // filled in by startUpdateCheck once the page has loaded
+  var loadedSnapshot = null;
+  var snapshotPending = null;
+  var checking = false;
+  var bannerShown = false;
+
+  // Settles like `promise`, or rejects if it takes longer than `ms`.
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("update check timed out")); }, ms);
+      promise.then(function (value) {
+        clearTimeout(timer);
+        resolve(value);
+      }, function (err) {
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+
+  function fetchSnapshot(cacheMode) {
+    // Cancel a stalled connection so the one-at-a-time guards below always release.
+    var controller = window.AbortController ? new window.AbortController() : null;
+    var textsPromise = Promise.all(watchedFiles.map(function (file) {
+      return fetch(file, { cache: cacheMode, signal: controller && controller.signal }).then(function (res) {
+        if (!res.ok) throw new Error(file + " " + res.status);
+        return res.text();
+      });
+    }));
+    return withTimeout(textsPromise, UPDATE_CHECK_TIMEOUT_MS).then(function (fileTexts) {
+      return fileTexts.join("\n");
+    }, function (err) {
+      if (controller) controller.abort(); // timed out or one file failed: stop the rest
+      throw err;
+    });
+  }
+
+  function ensureLoadedSnapshot() {
+    // "force-cache" reads the copies the browser cached when it loaded this page. One read at a time,
+    // and a failed read (e.g. opened offline) is retried by the next check.
+    if (loadedSnapshot !== null) return Promise.resolve();
+    if (!snapshotPending) {
+      snapshotPending = fetchSnapshot("force-cache").then(function (snapshot) {
+        loadedSnapshot = snapshot;
+      }, function (err) {
+        snapshotPending = null;
+        throw err;
+      });
+    }
+    return snapshotPending;
+  }
+
+  function showUpdateBanner() {
+    bannerShown = true;
+    var banner = document.createElement("button");
+    banner.className = "update-banner";
+    banner.textContent = "New version — tap to refresh";
+    banner.addEventListener("click", function () { location.reload(); });
+    document.body.appendChild(banner);
+  }
+
+  function compareWithServer() {
+    return fetchSnapshot("no-cache").then(function (latestSnapshot) {
+      if (latestSnapshot !== loadedSnapshot) showUpdateBanner();
+    });
+  }
+
+  function checkForUpdate() {
+    if (bannerShown || checking || document.hidden) return;
+    checking = true; // one check at a time, so a slow check can't overlap the next one
+    function done() { checking = false; } // offline or server hiccup: the next check tries again
+    ensureLoadedSnapshot().then(compareWithServer).then(done, done);
+  }
+
+  // The page's own stylesheets and scripts (style.css, data.js, app.js), read from its tags so a file
+  // added to index.html is watched too. Anything from another origin (another site, a browser
+  // extension) is skipped.
+  function pageFiles() {
+    return Array.prototype.map.call(
+      document.querySelectorAll('link[rel="stylesheet"][href], script[src]'),
+      function (el) { return el.getAttribute("href") || el.getAttribute("src"); }
+    ).filter(function (url) {
+      try { return new URL(url, location.href).origin === location.origin; } catch (e) { return false; }
+    });
+  }
+
+  function startUpdateCheck() {
+    watchedFiles = pageFiles();
+    if (!watchedFiles.length) return;
+    // Snapshot right away, even in a background tab, before another tab's check can refresh the cache.
+    ensureLoadedSnapshot().catch(function () { /* retried by the next check */ });
+    checkForUpdate();
+    document.addEventListener("visibilitychange", checkForUpdate);
+    setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
+  }
+
+  if (window.fetch && window.Promise && window.URL) {
+    // Wait for the whole page so tags below this script are listed too.
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startUpdateCheck);
+    else startUpdateCheck();
+  }
+
   route();
 })();

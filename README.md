@@ -12,7 +12,9 @@ Home page only. The archived site also contained a `booklist/` page and a
 
 ## Deploy
 
-Pushing to `main` publishes automatically via GitHub Pages.
+Pushing to `main` publishes automatically via GitHub Pages. Pages lets
+browsers cache files for up to 10 minutes, so visitors may see the old version
+briefly; the recipes page shows a refresh banner once it notices the change.
 
 ## Recipes (`/recipes/`)
 
@@ -23,4 +25,7 @@ Static HTML/CSS/JS, no build step.
   adding an entry to `WEEKS` with its Monday date and a recipe per day.
 - `recipes/app.js` — routing (`#/week`, `#/week/<monday>/<day>`, `#/box`,
   `#/r/<slug>`), check-off state (saved per phone in localStorage),
-  keep-screen-on, swipe between days.
+  keep-screen-on, swipe between days, and an update check that shows a
+  "New version — tap to refresh" banner when `data.js`, `app.js` or `style.css`
+  change on the server (checked on load, on returning to the tab, and every
+  5 minutes; silent when offline).
