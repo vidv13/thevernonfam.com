@@ -449,16 +449,19 @@
 
   // ---------- update check ----------
   // GitHub Pages lets browsers reuse files for up to 10 minutes (a home-screen app can hold them
-  // longer), so a refresh may still show an old version. Remember the files this page loaded, then
-  // ask the server for its current copies on load, when the tab comes back, and every 5 minutes.
-  // Those fetches also refresh the browser's cache, so tapping the banner loads the latest.
+  // longer), so a refresh may still show an old version. Take a snapshot of the files this page
+  // loaded, then compare it with the server's current copies on load, when the tab comes back, and
+  // every 5 minutes. Those fetches also refresh the browser's cache, so tapping the banner loads the
+  // latest. Best effort: if the browser has already dropped its cached copies, the first snapshot
+  // comes from the server instead and this visit may miss the banner.
 
-  var UPDATE_FILES = ["data.js", "app.js", "style.css"];
-  var UPDATE_EVERY_MS = 5 * 60 * 1000;
-  var loadedVersion = null;
+  var WATCHED_FILES = ["data.js", "app.js", "style.css"]; // keep in step with what index.html loads
+  var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+  var loadedSnapshot = null;
+  var bannerShown = false;
 
-  function fetchVersion(cacheMode) {
-    return Promise.all(UPDATE_FILES.map(function (file) {
+  function fetchSnapshot(cacheMode) {
+    return Promise.all(WATCHED_FILES.map(function (file) {
       return fetch(file, { cache: cacheMode }).then(function (res) {
         if (!res.ok) throw new Error(file + " " + res.status);
         return res.text();
@@ -466,31 +469,33 @@
     })).then(function (texts) { return texts.join("\n"); });
   }
 
+  function takeLoadedSnapshot() {
+    // "force-cache" reads the copies the browser cached when it loaded this page.
+    return fetchSnapshot("force-cache").then(function (snapshot) { loadedSnapshot = snapshot; });
+  }
+
   function showUpdateBanner() {
-    if (document.getElementById("update-bar")) return;
-    var bar = document.createElement("button");
-    bar.id = "update-bar";
-    bar.className = "update-bar";
-    bar.textContent = "Recipes updated — tap to refresh";
-    bar.addEventListener("click", function () { location.reload(); });
-    document.body.appendChild(bar);
+    bannerShown = true;
+    var banner = document.createElement("button");
+    banner.className = "update-banner";
+    banner.textContent = "New version — tap to refresh";
+    banner.addEventListener("click", function () { location.reload(); });
+    document.body.appendChild(banner);
   }
 
   function checkForUpdate() {
-    if (loadedVersion === null || document.hidden) return;
-    fetchVersion("no-cache").then(function (latest) {
-      if (latest !== loadedVersion) showUpdateBanner();
-    }).catch(function () { /* offline or server hiccup: try again later */ });
+    if (bannerShown || document.hidden) return;
+    // If the first snapshot failed (e.g. opened offline), retry it so checks resume once back online.
+    var ready = loadedSnapshot === null ? takeLoadedSnapshot() : Promise.resolve();
+    ready.then(function () { return fetchSnapshot("no-cache"); }).then(function (latestSnapshot) {
+      if (latestSnapshot !== loadedSnapshot && !bannerShown) showUpdateBanner();
+    }).catch(function () { /* offline or server hiccup: the next check tries again */ });
   }
 
   if (window.fetch && window.Promise) {
-    // "force-cache" returns the copies the browser already has, i.e. what this page is running.
-    fetchVersion("force-cache").then(function (version) {
-      loadedVersion = version;
-      checkForUpdate();
-    }).catch(function () { /* no update check this visit */ });
+    checkForUpdate();
     document.addEventListener("visibilitychange", checkForUpdate);
-    setInterval(checkForUpdate, UPDATE_EVERY_MS);
+    setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
   }
 
   route();
