@@ -452,21 +452,35 @@
   // longer), so a refresh may still show an old version. Take a snapshot of the files this page
   // loaded, then compare it with the server's current copies on load, when the tab comes back, and
   // every 5 minutes. Those fetches also refresh the browser's cache, so tapping the banner loads the
-  // latest. Best effort: if the browser has already dropped its cached copies, the first snapshot
-  // comes from the server instead and this visit may miss the banner.
+  // latest. Best effort: if the browser has already dropped its cached copies, or the first snapshot
+  // only succeeds later (e.g. opened offline) after another tab refreshed the cache, the snapshot
+  // already holds the new files and this visit misses the banner.
 
   var WATCHED_FILES = ["data.js", "app.js", "style.css"]; // keep in step with what index.html loads
   var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
   var loadedSnapshot = null;
   var bannerShown = false;
 
+  var UPDATE_CHECK_TIMEOUT_MS = 20 * 1000;
+
   function fetchSnapshot(cacheMode) {
-    return Promise.all(WATCHED_FILES.map(function (file) {
+    var files = Promise.all(WATCHED_FILES.map(function (file) {
       return fetch(file, { cache: cacheMode }).then(function (res) {
         if (!res.ok) throw new Error(file + " " + res.status);
         return res.text();
       });
-    })).then(function (texts) { return texts.join("\n"); });
+    }));
+    // Give up on a stalled connection so the one-at-a-time guards below always release.
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("update check timed out")); }, UPDATE_CHECK_TIMEOUT_MS);
+      files.then(function (texts) {
+        clearTimeout(timer);
+        resolve(texts.join("\n"));
+      }, function (err) {
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
   }
 
   var snapshotPending = null;
