@@ -458,25 +458,16 @@
 
   var UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
   var UPDATE_CHECK_TIMEOUT_MS = 20 * 1000;
-  // The page's own stylesheets and scripts (style.css, data.js, app.js), read from index.html so a
-  // file added there is watched too. Other-site URLs are skipped.
-  var WATCHED_FILES = Array.prototype.map.call(
-    document.querySelectorAll('link[rel="stylesheet"][href], script[src]'),
-    function (el) { return el.getAttribute("href") || el.getAttribute("src"); }
-  ).filter(function (url) { return !/^([a-z]+:)?\/\//i.test(url); });
-
+  var watchedFiles = []; // filled in by startUpdateCheck once the page has loaded
   var loadedSnapshot = null;
   var snapshotPending = null;
   var checking = false;
   var bannerShown = false;
 
-  // Settles like `promise`, or rejects after `ms` and calls onTimeout (used to cancel the requests).
-  function withTimeout(promise, ms, onTimeout) {
+  // Settles like `promise`, or rejects if it takes longer than `ms`.
+  function withTimeout(promise, ms) {
     return new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () {
-        onTimeout();
-        reject(new Error("update check timed out"));
-      }, ms);
+      var timer = setTimeout(function () { reject(new Error("update check timed out")); }, ms);
       promise.then(function (value) {
         clearTimeout(timer);
         resolve(value);
@@ -490,15 +481,18 @@
   function fetchSnapshot(cacheMode) {
     // Cancel a stalled connection so the one-at-a-time guards below always release.
     var controller = window.AbortController ? new window.AbortController() : null;
-    var texts = Promise.all(WATCHED_FILES.map(function (file) {
+    var textsPromise = Promise.all(watchedFiles.map(function (file) {
       return fetch(file, { cache: cacheMode, signal: controller && controller.signal }).then(function (res) {
         if (!res.ok) throw new Error(file + " " + res.status);
         return res.text();
       });
     }));
-    return withTimeout(texts, UPDATE_CHECK_TIMEOUT_MS, function () {
-      if (controller) controller.abort();
-    }).then(function (all) { return all.join("\n"); });
+    return withTimeout(textsPromise, UPDATE_CHECK_TIMEOUT_MS).then(function (fileTexts) {
+      return fileTexts.join("\n");
+    }, function (err) {
+      if (controller) controller.abort(); // timed out or one file failed: stop the rest
+      throw err;
+    });
   }
 
   function ensureLoadedSnapshot() {
@@ -538,12 +532,32 @@
     ensureLoadedSnapshot().then(compareWithServer).then(done, done);
   }
 
-  if (window.fetch && window.Promise) {
+  // The page's own stylesheets and scripts (style.css, data.js, app.js), read from its tags so a file
+  // added to index.html is watched too. Anything from another origin (another site, a browser
+  // extension) is skipped.
+  function pageFiles() {
+    return Array.prototype.map.call(
+      document.querySelectorAll('link[rel="stylesheet"][href], script[src]'),
+      function (el) { return el.getAttribute("href") || el.getAttribute("src"); }
+    ).filter(function (url) {
+      try { return new URL(url, location.href).origin === location.origin; } catch (e) { return false; }
+    });
+  }
+
+  function startUpdateCheck() {
+    watchedFiles = pageFiles();
+    if (!watchedFiles.length) return;
     // Snapshot right away, even in a background tab, before another tab's check can refresh the cache.
     ensureLoadedSnapshot().catch(function () { /* retried by the next check */ });
     checkForUpdate();
     document.addEventListener("visibilitychange", checkForUpdate);
     setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
+  }
+
+  if (window.fetch && window.Promise && window.URL) {
+    // Wait for the whole page so tags below this script are listed too.
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startUpdateCheck);
+    else startUpdateCheck();
   }
 
   route();
