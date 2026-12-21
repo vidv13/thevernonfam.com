@@ -821,6 +821,182 @@ window.RECIPES = {
       "Set everything out and let everyone choose."
     ],
     note: "Pick a leftover that fits your plan, or measure your portions from a few dishes."
+  },
+
+  "creamy-chicken-enchilada-soup": {
+    title: "Creamy Chicken Enchilada Soup",
+    time: "About 25 minutes",
+    tags: ["chicken", "soup"],
+    ingredients: [
+      "8 cups chicken broth",
+      "8 oz cream cheese, softened and cubed",
+      "6 cups shredded rotisserie chicken",
+      "2 cans black beans (15 oz each), drained and rinsed",
+      "2 cups frozen corn",
+      "1 can diced tomatoes (14.5 oz)",
+      "2 tsp chili powder",
+      "1 tsp ground cumin",
+      "1 tsp garlic powder",
+      "½ tsp smoked paprika",
+      "Salt to taste",
+      "2 avocados, sliced",
+      "1 lime",
+      "Chopped cilantro"
+    ],
+    steps: [
+      "Bring the chicken broth to a gentle simmer in a large soup pot.",
+      "Add the softened cream cheese and whisk until completely smooth.",
+      "Add the shredded chicken, black beans, corn, tomatoes and seasonings.",
+      "Simmer 10 minutes, stirring occasionally, until heated through (165°F). Season with salt.",
+      "Serve topped with avocado, a squeeze of lime and cilantro."
+    ],
+    note: "Ladle and measure your chicken from the soup. Count cream cheese, beans, corn, tomatoes and avocado under your plan."
+  },
+
+  "turkey-taco-skillet": {
+    title: "Turkey Taco Skillet with Brown Rice",
+    time: "30–45 minutes",
+    tags: ["turkey", "skillet"],
+    source: "Adapted from Chef Renée's Swap Book, page 24",
+    ingredients: [
+      "2 lb lean ground turkey",
+      "2 tbsp olive oil",
+      "1 onion, chopped",
+      "2 bell peppers, chopped",
+      "2 tsp chili powder",
+      "2 tsp ground cumin",
+      "1 tsp garlic powder",
+      "1 tsp salt",
+      "2 cans black beans (15 oz each), drained and rinsed",
+      "2 cups frozen corn",
+      "2 cups salsa",
+      "2 cups shredded cheddar",
+      "2 avocados, diced",
+      "1 cup plain Greek yogurt",
+      "2 cups dry brown rice",
+      "Chopped cilantro"
+    ],
+    steps: [
+      "Start the brown rice according to package directions.",
+      "Heat the olive oil in a large skillet over medium-high heat.",
+      "Add the turkey, onion and bell peppers. Cook until the turkey is browned and reaches 165°F.",
+      "Stir in the chili powder, cumin, garlic powder and salt.",
+      "Add the black beans, corn and salsa. Simmer 5 minutes.",
+      "Sprinkle the cheddar over the mixture. Cover and cook another 2 minutes, until melted.",
+      "Serve over brown rice with avocado, Greek yogurt and cilantro."
+    ],
+    note: "Scoop out your turkey and peppers before the beans, corn and cheese go in if you want to measure them plain. Count salsa, cheese, avocado and yogurt under your plan; rice is for the family."
+  },
+
+  "white-bean-chicken-alfredo": {
+    title: "White Bean Chicken Alfredo with Broccoli",
+    time: "About 25 minutes",
+    tags: ["chicken", "pasta"],
+    source: "Adapted from Chef Renée's Swap Book, page 19",
+    ingredients: [
+      "1 lb whole-wheat pasta",
+      "2 cans cannellini beans (15 oz each), drained and rinsed",
+      "2 cups chicken broth",
+      "4 cloves garlic",
+      "1 cup grated Parmesan",
+      "4 cups cooked shredded chicken",
+      "1 lb frozen broccoli",
+      "Salt and black pepper"
+    ],
+    steps: [
+      "Cook the pasta according to package directions. Reserve 1 cup of pasta water before draining.",
+      "Combine the white beans, chicken broth and garlic in a saucepan. Simmer 5 minutes.",
+      "Blend the bean mixture until completely smooth, using an immersion blender or a blender suitable for hot liquids.",
+      "Stir the Parmesan into the sauce and season with salt and pepper.",
+      "Steam the broccoli according to package directions.",
+      "Reheat the cooked chicken to 165°F.",
+      "Combine the pasta, chicken, broccoli and sauce. Add a little reserved pasta water if the sauce is too thick."
+    ],
+    note: "Set aside your chicken and broccoli before tossing with the sauce if you want to measure them plain. Count the beans and Parmesan under your plan; pasta is for the family."
+  },
+
+  "air-fryer-chicken-tenders": {
+    title: "Crispy Air Fryer Chicken Tenders with Roasted Sweet Potatoes & Green Beans",
+    time: "35–45 minutes, depending on air fryer capacity",
+    tags: ["chicken", "air fryer", "oven"],
+    source: "Chicken from Chef Renée's Swap Book, page 29, scaled to eight with added sides",
+    methods: [
+      { key: "air-fryer", label: "Air fryer" },
+      {
+        key: "oven",
+        label: "Oven",
+        steps: [
+          "Heat the oven to 425°F. Cut the sweet potatoes into bite-sized cubes and toss with olive oil, salt and pepper.",
+          "Spread the sweet potatoes on a baking sheet and roast 25–30 minutes, flipping halfway through.",
+          "Beat the eggs in a shallow bowl. In a separate bowl, combine almond flour, Parmesan, paprika, garlic powder and salt.",
+          "Dip each tender into the egg, then press into the almond flour coating.",
+          "Arrange the tenders on lightly greased baking sheets and spray lightly with olive oil.",
+          "Bake at 425°F for 18–25 minutes, flipping halfway through, until the chicken reaches 165°F.",
+          "Steam or microwave the green beans according to package directions. Season with salt, pepper and a little butter, if you like.",
+          "Serve with ranch or your favorite dipping sauce."
+        ]
+      }
+    ],
+    ingredients: [
+      "3 lb chicken tenders, or chicken breasts sliced into strips",
+      "2 eggs",
+      "2 cups almond flour",
+      "1 cup grated Parmesan",
+      "2 tsp paprika",
+      "2 tsp garlic powder",
+      "1 tsp salt",
+      "Olive oil cooking spray",
+      "3 lb sweet potatoes",
+      "2 tbsp olive oil",
+      "2 lb frozen green beans",
+      "Salt and black pepper",
+      "Butter, optional, for the green beans",
+      "Ranch or other dipping sauce"
+    ],
+    steps: [
+      "Heat the oven to 425°F. Cut the sweet potatoes into bite-sized cubes and toss with olive oil, salt and pepper.",
+      "Spread the sweet potatoes on a baking sheet and roast 25–30 minutes, flipping halfway through.",
+      "Beat the eggs in a shallow bowl. In a separate bowl, combine almond flour, Parmesan, paprika, garlic powder and salt.",
+      "Dip each tender into the egg, then press into the almond flour coating.",
+      "Arrange the tenders in a single layer in the air fryer basket and spray lightly with olive oil.",
+      "Air fry at 400°F for 10–12 minutes, flipping halfway through, until the chicken reaches 165°F. Repeat in batches.",
+      "Steam or microwave the green beans according to package directions. Season with salt, pepper and a little butter, if you like.",
+      "Serve with ranch or your favorite dipping sauce."
+    ],
+    note: "Measure your chicken with the green beans. Count the almond flour coating, Parmesan and dipping sauce under your plan; sweet potatoes are for the family."
+  },
+
+  "slow-cooker-smothered-chicken": {
+    title: "Slow Cooker Southern Smothered Chicken with Rice & Peas",
+    time: "20 min prep · 5–6 hours on low or 3–4 hours on high",
+    tags: ["chicken", "slow cooker"],
+    source: "Slow cooker adaptation of Chef Renée's Swap Book, page 22",
+    ingredients: [
+      "3 lb boneless, skinless chicken thighs, thawed",
+      "2 large onions, sliced",
+      "2 tbsp butter",
+      "2 tsp paprika",
+      "2 tsp garlic powder",
+      "1 tsp salt",
+      "1 tsp black pepper",
+      "1 tsp dried thyme",
+      "2 cups chicken broth",
+      "3 tbsp cornstarch",
+      "3 tbsp cold water",
+      "2 cups dry brown rice",
+      "1 lb frozen peas"
+    ],
+    steps: [
+      "Season the chicken thighs with paprika, garlic powder, salt and pepper.",
+      "Place the sliced onions in the bottom of the slow cooker and arrange the chicken over them.",
+      "Add the butter, chicken broth and thyme.",
+      "Cover and cook on low 5–6 hours or high 3–4 hours, until the chicken is tender and reaches 165°F.",
+      "About 30 minutes before serving, mix the cornstarch and cold water in a small bowl.",
+      "Stir the cornstarch mixture into the slow cooker. Set to high and let the gravy thicken.",
+      "Prepare the brown rice according to package directions. Steam the peas and season to taste.",
+      "Serve the chicken and onion gravy over the rice with peas on the side."
+    ],
+    note: "Measure your chicken before spooning on the gravy if you want it plain. Count butter and gravy under your plan; rice and peas are for the family."
   }
 };
 
@@ -885,5 +1061,23 @@ window.WEEKS = [
     },
     shopping: "Meat: 5 lb chicken (2½ lb breast for Monday, 2½ lb breasts or thighs for Friday), 3 lb ground turkey, 3 lb beef stew meat and pepperoni. Produce: 2 lb broccoli florets, 2 lb green beans, 3 lb sweet potatoes, 2 lb Brussels sprouts, 16 oz sliced mushrooms, 3 onions, 1 head garlic, bell peppers, butter lettuce (Tuesday and Saturday), cherry tomatoes, cucumber, a lemon and avocado if available. Plus 24 oz whole-grain pasta, 24 oz egg noodles, 2 cups rice, 2 cans black beans, 3 cans white beans, 2 cans corn, 2 cans green chiles, 2 taco seasoning packets, salsa, about 7 cups chicken broth, 2 cups beef broth, 2 cups milk, Greek yogurt, sour cream (optional), Parmesan, Mexican cheese, 4 cups mozzarella, Worcestershire sauce, Dijon mustard, honey, cornstarch, a box of cornbread mix, pizza dough for 3 pizzas, a jar of pizza sauce and salad dressing. Pantry staples assumed on hand: butter (Monday’s sauce and Wednesday’s green beans), flour, olive oil, salt, pepper, Italian seasoning, cumin, chili powder, oregano, paprika and garlic powder.",
     tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low, or switch the recipe to Instant Pot for a same-day version. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
+  },
+  {
+    start: "2026-12-14",
+    days: {
+      sun: "creamy-chicken-enchilada-soup"
+    },
+    shopping: "Sunday, December 20, kicks off Christmas week. Shredded rotisserie chicken (about 6 cups), 8 cups chicken broth, 8 oz cream cheese, 2 cans black beans, 2 cups frozen corn, a can of diced tomatoes, 2 avocados, a lime and cilantro."
+  },
+  {
+    start: "2026-12-21",
+    days: {
+      mon: "turkey-taco-skillet",
+      tue: "white-bean-chicken-alfredo",
+      wed: "air-fryer-chicken-tenders",
+      sat: "slow-cooker-smothered-chicken"
+    },
+    shopping: "No dinner Thursday or Friday: Christmas Eve and Christmas Day are at Grandma’s. Meat: 2 lb lean ground turkey, 3 lb chicken tenders, 3 lb boneless skinless chicken thighs, plus 4 cups cooked shredded chicken for Tuesday (a rotisserie chicken or leftovers). Produce: 3 onions, 2 bell peppers, garlic, 3 lb sweet potatoes, 2 avocados and cilantro. Frozen: 2 cups corn, 1 lb broccoli, 2 lb green beans and 1 lb peas. Plus 4 cups dry brown rice, 1 lb whole-wheat pasta, 2 cans black beans, 2 cans cannellini beans, 4 cups chicken broth, 2 cups salsa, 2 cups shredded cheddar, 2 cups grated Parmesan, 1 cup plain Greek yogurt, 2 cups almond flour, 2 eggs, cornstarch, olive oil spray and ranch. Pantry staples assumed on hand: olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika and dried thyme.",
+    tip: "Pick up a rotisserie chicken Monday for Tuesday’s Alfredo, or roast extra chicken ahead. Wednesday: start the sweet potatoes first, since the tenders cook in batches. Saturday’s chicken thighs need to be thawed before they go in the slow cooker: move them to the fridge Thursday morning before heading to Grandma’s."
   }
 ];

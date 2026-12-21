@@ -256,7 +256,7 @@
     var last = days.length ? addDays(s, DAYS.indexOf(days[days.length - 1])) : s;
 
     var h = '<div class="week-head"><div><h1>Week of ' + esc(fmt(s)) + "</h1>";
-    h += '<p class="sub">' + esc(fmt(s, { weekday: "short", month: "short", day: "numeric" })) + " – " + esc(fmt(last, { weekday: "short", month: "short", day: "numeric" })) + " · " + days.length + " dinners</p></div>";
+    h += '<p class="sub">' + esc(fmt(s, { weekday: "short", month: "short", day: "numeric" })) + " – " + esc(fmt(last, { weekday: "short", month: "short", day: "numeric" })) + " · " + days.length + (days.length === 1 ? " dinner" : " dinners") + "</p></div>";
     if (prev || next) {
       h += '<div class="week-nav">';
       h += '<a class="icon-btn" aria-label="Previous week" href="#/week/' + (prev ? prev.start : "") + '"' + (prev ? "" : ' aria-disabled="true"') + ">‹</a>";
