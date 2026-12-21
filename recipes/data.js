@@ -825,7 +825,7 @@ window.RECIPES = {
 
   "creamy-chicken-enchilada-soup": {
     title: "Creamy Chicken Enchilada Soup",
-    time: "About 25 minutes",
+    time: "About 25 minutes · serves 8",
     tags: ["chicken", "soup"],
     ingredients: [
       "8 cups chicken broth",
@@ -855,7 +855,7 @@ window.RECIPES = {
 
   "turkey-taco-skillet": {
     title: "Turkey Taco Skillet with Brown Rice",
-    time: "30–45 minutes",
+    time: "30–45 minutes · serves 8",
     tags: ["turkey", "skillet"],
     source: "Adapted from Chef Renée's Swap Book, page 24",
     ingredients: [
@@ -890,7 +890,7 @@ window.RECIPES = {
 
   "white-bean-chicken-alfredo": {
     title: "White Bean Chicken Alfredo with Broccoli",
-    time: "About 25 minutes",
+    time: "About 25 minutes · serves 8",
     tags: ["chicken", "pasta"],
     source: "Adapted from Chef Renée's Swap Book, page 19",
     ingredients: [
@@ -917,7 +917,7 @@ window.RECIPES = {
 
   "air-fryer-chicken-tenders": {
     title: "Crispy Air Fryer Chicken Tenders with Roasted Sweet Potatoes & Green Beans",
-    time: "35–45 minutes, depending on air fryer capacity",
+    time: "35–45 minutes, depending on air fryer capacity · serves 8",
     tags: ["chicken", "air fryer", "oven"],
     source: "Chicken from Chef Renée's Swap Book, page 29, scaled to eight with added sides",
     methods: [
@@ -925,6 +925,7 @@ window.RECIPES = {
       {
         key: "oven",
         label: "Oven",
+        time: "About 45 minutes · serves 8",
         steps: [
           "Heat the oven to 425°F. Cut the sweet potatoes into bite-sized cubes and toss with olive oil, salt and pepper.",
           "Spread the sweet potatoes on a baking sheet and roast 25–30 minutes, flipping halfway through.",
@@ -968,7 +969,7 @@ window.RECIPES = {
 
   "slow-cooker-smothered-chicken": {
     title: "Slow Cooker Southern Smothered Chicken with Rice & Peas",
-    time: "20 min prep · 5–6 hours on low or 3–4 hours on high",
+    time: "20 min prep · 5–6 hours on low or 3–4 hours on high · serves 8",
     tags: ["chicken", "slow cooker"],
     source: "Slow cooker adaptation of Chef Renée's Swap Book, page 22",
     ingredients: [
@@ -1063,21 +1064,15 @@ window.WEEKS = [
     tip: "Divide the ground turkey into two 1½ lb portions before cooking Tuesday. Move frozen meat to the fridge the day before, with extra time for big packages. Start Wednesday’s slow cooker in the morning if cooking on low, or switch the recipe to Instant Pot for a same-day version. Save leftover chicken and turkey for lunches, and put leftovers away within two hours of dinner. Freeze any leftovers that won’t be eaten within 3–4 days. Whoever cooks cleans up the kitchen!"
   },
   {
-    start: "2026-12-14",
-    days: {
-      sun: "creamy-chicken-enchilada-soup"
-    },
-    shopping: "Sunday, December 20, kicks off Christmas week. Shredded rotisserie chicken (about 6 cups), 8 cups chicken broth, 8 oz cream cheese, 2 cans black beans, 2 cups frozen corn, a can of diced tomatoes, 2 avocados, a lime and cilantro."
-  },
-  {
     start: "2026-12-21",
     days: {
       mon: "turkey-taco-skillet",
       tue: "white-bean-chicken-alfredo",
       wed: "air-fryer-chicken-tenders",
-      sat: "slow-cooker-smothered-chicken"
+      sat: "slow-cooker-smothered-chicken",
+      sun: "creamy-chicken-enchilada-soup"
     },
-    shopping: "No dinner Thursday or Friday: Christmas Eve and Christmas Day are at Grandma’s. Meat: 2 lb lean ground turkey, 3 lb chicken tenders, 3 lb boneless skinless chicken thighs, plus 4 cups cooked shredded chicken for Tuesday (a rotisserie chicken or leftovers). Produce: 3 onions, 2 bell peppers, garlic, 3 lb sweet potatoes, 2 avocados and cilantro. Frozen: 2 cups corn, 1 lb broccoli, 2 lb green beans and 1 lb peas. Plus 4 cups dry brown rice, 1 lb whole-wheat pasta, 2 cans black beans, 2 cans cannellini beans, 4 cups chicken broth, 2 cups salsa, 2 cups shredded cheddar, 2 cups grated Parmesan, 1 cup plain Greek yogurt, 2 cups almond flour, 2 eggs, cornstarch, olive oil spray and ranch. Pantry staples assumed on hand: olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika and dried thyme.",
-    tip: "Pick up a rotisserie chicken Monday for Tuesday’s Alfredo, or roast extra chicken ahead. Wednesday: start the sweet potatoes first, since the tenders cook in batches. Saturday’s chicken thighs need to be thawed before they go in the slow cooker: move them to the fridge Thursday morning before heading to Grandma’s."
+    shopping: "No dinner Thursday or Friday: Christmas Eve and Christmas Day are at Grandma’s. Meat: 2 lb lean ground turkey, 3 lb chicken tenders, 3 lb boneless skinless chicken thighs, plus about 10 cups cooked shredded chicken from rotisserie chickens or leftovers: 4 cups for Tuesday and 6 cups for Sunday. Produce: 3 onions, 2 bell peppers, garlic, 3 lb sweet potatoes, 4 avocados, a lime and cilantro. Frozen: 4 cups corn, 1 lb broccoli, 2 lb green beans and 1 lb peas. Plus 4 cups dry brown rice, 1 lb whole-wheat pasta, 4 cans black beans, 2 cans cannellini beans, a can of diced tomatoes, 12 cups chicken broth, 8 oz cream cheese, 2 cups salsa, 2 cups shredded cheddar, 2 cups grated Parmesan, 1 cup plain Greek yogurt, 2 cups almond flour, 2 eggs, cornstarch, olive oil spray and ranch. Pantry staples assumed on hand: olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika, smoked paprika and dried thyme.",
+    tip: "Buy rotisserie chicken close to when you need it: Monday for Tuesday’s Alfredo, and Saturday or Sunday for Sunday’s soup. Wednesday: start the sweet potatoes first, since the tenders cook in batches. Saturday’s chicken thighs need to be thawed before they go in the slow cooker: move them to the fridge Thursday morning before heading to Grandma’s."
   }
 ];
