@@ -469,9 +469,21 @@
     })).then(function (texts) { return texts.join("\n"); });
   }
 
-  function takeLoadedSnapshot() {
-    // "force-cache" reads the copies the browser cached when it loaded this page.
-    return fetchSnapshot("force-cache").then(function (snapshot) { loadedSnapshot = snapshot; });
+  var snapshotPending = null;
+  function ensureLoadedSnapshot() {
+    // "force-cache" reads the copies the browser cached when it loaded this page. One read at a time,
+    // and a failed read (e.g. opened offline) is retried by the next check.
+    if (loadedSnapshot !== null) return Promise.resolve();
+    if (!snapshotPending) {
+      snapshotPending = fetchSnapshot("force-cache").then(function (snapshot) {
+        loadedSnapshot = snapshot;
+        snapshotPending = null;
+      }, function (err) {
+        snapshotPending = null;
+        throw err;
+      });
+    }
+    return snapshotPending;
   }
 
   function showUpdateBanner() {
@@ -483,16 +495,19 @@
     document.body.appendChild(banner);
   }
 
+  var checking = false;
   function checkForUpdate() {
-    if (bannerShown || document.hidden) return;
-    // If the first snapshot failed (e.g. opened offline), retry it so checks resume once back online.
-    var ready = loadedSnapshot === null ? takeLoadedSnapshot() : Promise.resolve();
-    ready.then(function () { return fetchSnapshot("no-cache"); }).then(function (latestSnapshot) {
+    if (bannerShown || checking || document.hidden) return;
+    checking = true; // one check at a time, so a slow check can't overlap the next one
+    ensureLoadedSnapshot().then(function () { return fetchSnapshot("no-cache"); }).then(function (latestSnapshot) {
+      checking = false;
       if (latestSnapshot !== loadedSnapshot && !bannerShown) showUpdateBanner();
-    }).catch(function () { /* offline or server hiccup: the next check tries again */ });
+    }).catch(function () { checking = false; /* offline or server hiccup: the next check tries again */ });
   }
 
   if (window.fetch && window.Promise) {
+    // Snapshot right away, even in a background tab, before another tab's check can refresh the cache.
+    ensureLoadedSnapshot().catch(function () { /* retried by the next check */ });
     checkForUpdate();
     document.addEventListener("visibilitychange", checkForUpdate);
     setInterval(checkForUpdate, UPDATE_CHECK_INTERVAL_MS);
