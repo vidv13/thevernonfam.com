@@ -8,6 +8,8 @@
 // default, and Recipe Box tiles show the recipe's own time. Recipe Box search matches every
 // method's ingredients. A single-entry list applies its overrides without showing a switch.
 // Optional "source" credits where a recipe came from. Plain text only; the page handles escaping.
+// Optional "nutrition" adds a collapsed Nutrition panel: per-serving "calories", "protein", "carbs",
+// "fiber", "fat" (grams) and "sodium" (mg), plus "servings" and a "basis" line saying what's counted.
 
 window.RECIPES = {
   "salsa-chicken-bowls": {
@@ -850,7 +852,11 @@ window.RECIPES = {
       "Simmer 10 minutes, stirring occasionally, until heated through (165°F). Season with salt.",
       "Serve topped with avocado, a squeeze of lime and cilantro."
     ],
-    note: "Ladle and measure your chicken from the soup. Count cream cheese, beans, corn, tomatoes and avocado under your plan."
+    note: "Ladle and measure your chicken from the soup. Count cream cheese, beans, corn, tomatoes and avocado under your plan.",
+    nutrition: {
+      servings: 8, calories: 490, protein: 39, carbs: 30, fiber: 10, fat: 24, sodium: 1630,
+      basis: "Estimated from the ingredients. Includes avocado. Assumes rotisserie chicken and regular broth; low-sodium broth brings sodium down to about 900 mg. Salt to taste not included."
+    }
   },
 
   "turkey-taco-skillet": {
@@ -885,7 +891,11 @@ window.RECIPES = {
       "Sprinkle the cheddar over the mixture. Cover and cook another 2 minutes, until melted.",
       "Serve over brown rice with avocado, Greek yogurt and cilantro."
     ],
-    note: "Scoop out your turkey and peppers before the beans, corn and cheese go in if you want to measure them plain. Count salsa, cheese, avocado and yogurt under your plan; rice is for the family."
+    note: "Scoop out your turkey and peppers before the beans, corn and cheese go in if you want to measure them plain. Count salsa, cheese, avocado and yogurt under your plan; rice is for the family.",
+    nutrition: {
+      servings: 8, calories: 720, protein: 42, carbs: 70, fiber: 13, fat: 30, sodium: 1150,
+      basis: "Estimated from the ingredients. Includes brown rice, cheese, avocado and yogurt. Salsa is the biggest sodium source."
+    }
   },
 
   "white-bean-chicken-alfredo": {
@@ -912,7 +922,11 @@ window.RECIPES = {
       "Reheat the cooked chicken to 165°F.",
       "Combine the pasta, chicken, broccoli and sauce. Add a little reserved pasta water if the sauce is too thick."
     ],
-    note: "Set aside your chicken and broccoli before tossing with the sauce if you want to measure them plain. Count the beans and Parmesan under your plan; pasta is for the family."
+    note: "Set aside your chicken and broccoli before tossing with the sauce if you want to measure them plain. Count the beans and Parmesan under your plan; pasta is for the family.",
+    nutrition: {
+      servings: 8, calories: 460, protein: 39, carbs: 57, fiber: 11, fat: 11, sodium: 870,
+      basis: "Estimated from the ingredients. Includes pasta. Assumes rotisserie chicken and regular broth; salt to taste not included."
+    }
   },
 
   "air-fryer-chicken-tenders": {
@@ -964,7 +978,11 @@ window.RECIPES = {
       "Steam or microwave the green beans according to package directions. Season with salt, pepper and a little butter, if you like.",
       "Serve with ranch or your favorite dipping sauce."
     ],
-    note: "Measure your chicken with the green beans. Count the almond flour coating, Parmesan and dipping sauce under your plan; sweet potatoes are for the family."
+    note: "Measure your chicken with the green beans. Count the almond flour coating, Parmesan and dipping sauce under your plan; sweet potatoes are for the family.",
+    nutrition: {
+      servings: 8, calories: 630, protein: 56, carbs: 49, fiber: 12, fat: 26, sodium: 680,
+      basis: "Estimated from the ingredients. Includes sweet potatoes and green beans. Ranch and optional butter not included (2 tbsp ranch adds about 140 cal and 260 mg sodium)."
+    }
   },
 
   "slow-cooker-smothered-chicken": {
@@ -997,7 +1015,11 @@ window.RECIPES = {
       "Prepare the brown rice according to package directions. Steam the peas and season to taste.",
       "Serve the chicken and onion gravy over the rice with peas on the side."
     ],
-    note: "Measure your chicken before spooning on the gravy if you want it plain. Count butter and gravy under your plan; rice and peas are for the family."
+    note: "Measure your chicken before spooning on the gravy if you want it plain. Count butter and gravy under your plan; rice and peas are for the family.",
+    nutrition: {
+      servings: 8, calories: 480, protein: 41, carbs: 51, fiber: 5, fat: 12, sodium: 740,
+      basis: "Estimated from the ingredients. Includes brown rice, peas and gravy. Assumes regular broth."
+    }
   }
 };
 
