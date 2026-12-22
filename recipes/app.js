@@ -175,6 +175,27 @@
 
   // ---------- rendering ----------
 
+  // Collapsed "Nutrition" panel; renders nothing for recipes without nutrition data.
+  function nutritionHtml(n) {
+    if (!n) return "";
+    var stats = [
+      ["Calories", n.calories, ""],
+      ["Protein", n.protein, " g"],
+      ["Carbs", n.carbs, " g"],
+      ["Fiber", n.fiber, " g"],
+      ["Fat", n.fat, " g"],
+      ["Sodium", n.sodium, " mg"]
+    ].filter(function (s) { return s[1] != null; });
+    var h = '<details class="nutrition"><summary>Nutrition <span class="nut-sum">' +
+      (n.calories != null ? "about " + n.calories.toLocaleString() + " cal per serving" : "per serving") + "</span></summary>";
+    h += '<dl class="nut-grid">' + stats.map(function (s) {
+      return "<div><dt>" + s[0] + "</dt><dd>" + s[1].toLocaleString() + s[2] + "</dd></div>";
+    }).join("") + "</dl>";
+    var basis = (n.servings ? "Per serving, with the recipe split " + n.servings + " ways. " : "") + (n.basis || "");
+    if (basis) h += '<p class="nut-basis">' + esc(basis.trim()) + "</p>";
+    return h + "</details>";
+  }
+
   function recipeCard(slug, opts) {
     var r = RECIPES[slug];
     var method = selectedMethod(slug);
@@ -224,6 +245,8 @@
       h += '<li class="' + cls + '"><button data-act="step" data-i="' + i + '" aria-pressed="' + done + '"><span class="num">' + (i + 1) + '</span><span class="txt">' + esc(s) + "</span></button></li>";
     });
     h += "</ol></section></div>";
+
+    h += nutritionHtml(r.nutrition);
 
     if (r.note) h += '<aside class="note"><b>Your 4&amp;2 note:</b> ' + esc(r.note) + "</aside>";
 
