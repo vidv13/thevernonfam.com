@@ -29,3 +29,10 @@ Static HTML/CSS/JS, no build step.
   "New version — tap to refresh" banner when `data.js`, `app.js` or `style.css`
   change on the server (checked on load, on returning to the tab, and every
   5 minutes; silent when offline).
+
+## Design mockups (`/looks/`)
+
+Three farmhouse design directions for the recipes page, for family to try at
+thevernonfam.com/looks/. Separate from `/recipes/`: `looks/data.js` is a copy of
+the week of Dec 21, 2026 and doesn't update. Not linked from other pages and
+marked `noindex`. Safe to delete once a design is picked.
