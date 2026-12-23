@@ -4,27 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vernon Family Recipes</title>
-<meta name="theme-color" content="#245b45">
+<meta name="theme-color" content="#627a5e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recipes">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Vollkorn:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="#/week">Vernon Kitchen</a>
-    <nav class="tabs">
-      <a href="#/week" data-tab="week">This Week</a>
-      <a href="#/box" data-tab="box">Recipe Box</a>
-    </nav>
-  </div>
+<header class="top">
+  <a class="brand" href="#/week">Vernon Kitchen</a>
+  <nav class="nav nav-top" aria-label="Main"></nav>
+  <span class="sky-slot"></span>
 </header>
-<main id="app" class="wrap"></main>
-<footer class="wrap foot">
-  Food safety: cook chicken and ground turkey to 165°F; refrigerate promptly and reheat leftovers to 165°F.
-</footer>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<main id="app"></main>
+<footer class="foot">Food safety: cook chicken and ground turkey to 165°F; refrigerate promptly and reheat leftovers to 165°F.</footer>
+<nav class="nav nav-bottom" aria-label="Main"></nav>
+<div id="toast" role="status"></div>
+<script src="data.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

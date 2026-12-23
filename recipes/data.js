@@ -1,6 +1,8 @@
 // Recipe box + weekly plans for thevernonfam.com/recipes/
 //
 // To add a recipe: add an entry to RECIPES (the key is its URL slug).
+// Keep titles to 50 characters or fewer: phones show three lines, then cut the title off with "…".
+// Put the main dish first.
 // To plan a week: add an entry to WEEKS with the Monday date and a recipe slug per day.
 // Optional "methods" (two or more) adds a cook-method switch to a recipe card. Each entry has a
 // "key" (never change it once published, like a slug) and a "label", and may override "time",
@@ -55,7 +57,7 @@ window.RECIPES = {
   },
 
   "mini-turkey-meatloaves": {
-    title: "Mini Turkey Meatloaves with Green Beans & Mashed Potatoes",
+    title: "Mini Turkey Meatloaves & Mashed Potatoes",
     time: "45 minutes · makes enough for two nights",
     tags: ["turkey", "oven", "makes leftovers"],
     ingredients: [
@@ -125,7 +127,7 @@ window.RECIPES = {
   },
 
   "slow-cooker-italian-chicken": {
-    title: "Slow Cooker Italian Chicken with Green Beans & Buttered Noodles",
+    title: "Slow Cooker Italian Chicken & Noodles",
     time: "10 min prep · 4–6 hours on low",
     tags: ["chicken", "slow cooker"],
     ingredients: [
@@ -228,7 +230,7 @@ window.RECIPES = {
   },
 
   "chicken-parmesan-bake": {
-    title: "Easy Chicken Parmesan Bake with Zucchini & Spaghetti",
+    title: "Easy Chicken Parmesan Bake with Zucchini",
     time: "10 min prep · 35–40 minutes total",
     tags: ["chicken", "oven"],
     ingredients: [
@@ -256,7 +258,7 @@ window.RECIPES = {
   },
 
   "slow-cooker-ranch-chicken": {
-    title: "Slow Cooker Ranch Chicken with Green Beans & Buttered Rice",
+    title: "Slow Cooker Ranch Chicken & Rice",
     time: "5 min prep · 4–6 hours on low",
     tags: ["chicken", "slow cooker"],
     ingredients: [
@@ -343,7 +345,7 @@ window.RECIPES = {
   },
 
   "garlic-parmesan-turkey-meatballs": {
-    title: "Garlic Parmesan Turkey Meatballs with Pasta & Roasted Green Beans",
+    title: "Garlic Parmesan Turkey Meatballs & Pasta",
     time: "15 min prep · 18–22 minutes in the oven",
     tags: ["turkey", "oven"],
     ingredients: [
@@ -437,7 +439,7 @@ window.RECIPES = {
   },
 
   "slow-cooker-pulled-pork": {
-    title: "Slow Cooker Pulled Pork Sandwiches with Sweet Potatoes & Green Beans",
+    title: "Slow Cooker Pulled Pork Sandwiches",
     time: "15 min prep · 8–10 hours on low",
     tags: ["pork", "slow cooker"],
     ingredients: [
@@ -754,7 +756,7 @@ window.RECIPES = {
   },
 
   "honey-dijon-sheet-pan-chicken": {
-    title: "Honey Dijon Sheet Pan Chicken with Sweet Potatoes & Brussels Sprouts",
+    title: "Honey Dijon Sheet Pan Chicken",
     time: "40 minutes · two sheet pans",
     tags: ["chicken", "oven"],
     ingredients: [
@@ -930,7 +932,7 @@ window.RECIPES = {
   },
 
   "air-fryer-chicken-tenders": {
-    title: "Crispy Air Fryer Chicken Tenders with Roasted Sweet Potatoes & Green Beans",
+    title: "Crispy Air Fryer Chicken Tenders",
     time: "35–45 minutes, depending on air fryer capacity · serves 8",
     tags: ["chicken", "air fryer", "oven"],
     source: "Chicken from Chef Renée's Swap Book, page 29, scaled to eight with added sides",
@@ -986,7 +988,7 @@ window.RECIPES = {
   },
 
   "slow-cooker-smothered-chicken": {
-    title: "Slow Cooker Southern Smothered Chicken with Rice & Peas",
+    title: "Slow Cooker Smothered Chicken with Rice",
     time: "20 min prep · 5–6 hours on low or 3–4 hours on high · serves 8",
     tags: ["chicken", "slow cooker"],
     source: "Slow cooker adaptation of Chef Renée's Swap Book, page 22",
@@ -1023,7 +1025,11 @@ window.RECIPES = {
   }
 };
 
-// Newest week last. "start" is the Monday (YYYY-MM-DD). "shopping" and "tip" are optional.
+// Newest week last. "start" is the Monday (YYYY-MM-DD). Everything but "start" and "days" is optional:
+// - "list": the shopping list as { "Section": ["item", …] }, shown as a checklist. "onHand": staples to
+//   check for. "shopping": a plain paragraph, shown instead when there is no list (or above it).
+// - "tip": one tip or an array of them.
+// - "away": nights with no dinner, as { thu: { title: "…", note: "…" } }. "awayAt" names the place.
 window.WEEKS = [
   {
     start: "2026-10-26",
@@ -1094,7 +1100,23 @@ window.WEEKS = [
       sat: "slow-cooker-smothered-chicken",
       sun: "creamy-chicken-enchilada-soup"
     },
-    shopping: "No dinner Thursday or Friday: Christmas Eve and Christmas Day are at Grandma’s. Meat: 2 lb lean ground turkey, 3 lb chicken tenders, 3 lb boneless skinless chicken thighs, plus about 10 cups cooked shredded chicken from rotisserie chickens or leftovers: 4 cups for Tuesday and 6 cups for Sunday. Produce: 3 onions, 2 bell peppers, garlic, 3 lb sweet potatoes, 4 avocados, a lime and cilantro. Frozen: 4 cups corn, 1 lb broccoli, 2 lb green beans and 1 lb peas. Plus 4 cups dry brown rice, 1 lb whole-wheat pasta, 4 cans black beans, 2 cans cannellini beans, a can of diced tomatoes, 12 cups chicken broth, 8 oz cream cheese, 2 cups salsa, 2 cups shredded cheddar, 2 cups grated Parmesan, 1 cup plain Greek yogurt, 2 cups almond flour, 2 eggs, cornstarch, olive oil spray and ranch. Pantry staples assumed on hand: olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika, smoked paprika and dried thyme.",
-    tip: "Buy rotisserie chicken close to when you need it: Monday for Tuesday’s Alfredo, and Saturday or Sunday for Sunday’s soup. Wednesday: start the sweet potatoes first, since the tenders cook in batches. Saturday’s chicken thighs need to be thawed before they go in the slow cooker: move them to the fridge Thursday morning before heading to Grandma’s."
+    awayAt: "DD and Papa’s",
+    away: {
+      thu: { title: "Christmas Eve at DD and Papa’s", note: "Before you leave: move Saturday’s chicken thighs to the fridge to thaw." },
+      fri: { title: "Christmas Day at DD and Papa’s", note: "No cooking tonight." }
+    },
+    list: {
+      "Meat": ["2 lb lean ground turkey", "3 lb chicken tenders", "3 lb boneless skinless chicken thighs", "Rotisserie or leftover chicken, 4 cups shredded for Tuesday", "Rotisserie or leftover chicken, 6 cups shredded for Sunday"],
+      "Produce": ["3 onions", "2 bell peppers", "Garlic", "3 lb sweet potatoes", "4 avocados", "1 lime", "Cilantro"],
+      "Frozen": ["4 cups corn", "1 lb broccoli", "2 lb green beans", "1 lb peas"],
+      "Dairy and eggs": ["8 oz cream cheese", "2 cups shredded cheddar", "2 cups grated Parmesan", "1 cup plain Greek yogurt", "2 eggs"],
+      "Shelf": ["4 cups dry brown rice", "1 lb whole-wheat pasta", "4 cans black beans", "2 cans cannellini beans", "1 can diced tomatoes", "12 cups chicken broth", "2 cups salsa", "2 cups almond flour", "Cornstarch", "Olive oil spray", "Ranch"]
+    },
+    onHand: "Olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika, smoked paprika and dried thyme.",
+    tip: [
+      "Buy rotisserie chicken close to when you need it: Monday for Tuesday’s Alfredo, and Saturday or Sunday for Sunday’s soup.",
+      "Wednesday: start the sweet potatoes first, since the tenders cook in batches.",
+      "Saturday’s chicken thighs need to be thawed before they go in the slow cooker: move them to the fridge Thursday morning before heading to DD and Papa’s."
+    ]
   }
 ];
