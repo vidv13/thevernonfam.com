@@ -30,6 +30,12 @@ Static HTML/CSS/JS, no build step.
   change on the server (checked on load, on returning to the tab, and every
   5 minutes; silent when offline).
 
+**Recipe titles: 50 characters or fewer, counting spaces.** The Painted Pantry
+design shows at most three title lines on a phone and ends longer titles with
+"…". Up to 50 fits typical phones (390px wide); up to 45 also fits small ones
+(360px). Put the main dish first and leave side dishes for last, so that if a
+title is cut, the important part still shows.
+
 ## Design mockups (`/looks/`)
 
 Three farmhouse design directions for the recipes page, for family to try at
