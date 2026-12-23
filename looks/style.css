@@ -203,7 +203,7 @@ body:not([data-d=home]){background:#d9d6ce}
 :is(.pantry,.enamel) .lk{min-height:44px;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 :is(.pantry,.enamel) .cook{scroll-margin-top:60px}.frame :is(.pantry,.enamel) .cook{scroll-margin-top:8px}
 :is(.pantry,.enamel) .bar{display:flex;gap:8px;padding:6px 0;margin-bottom:8px;background:var(--card)}:is(.pantry,.enamel) .bar>*{min-height:56px}:is(.pantry,.enamel) .bar .go{flex:1;font-size:20px}
-.pantry .cups{display:grid;gap:24px}.pantry .cup h2{display:flex;align-items:center;gap:12px;font-size:23px;margin:0;padding:9px 16px;background:var(--cab);color:#fff;border-radius:6px 6px 0 0;border-bottom:7px solid var(--mar2)}.pantry .cup h2 .v{width:34px;flex:none}.pantry .cup h2 small{font:600 17px var(--bd);margin-left:auto}
+.pantry .cups,.pantry .cups>div{display:grid;gap:16px;min-width:0}.pantry .cup h2{display:flex;align-items:center;gap:12px;font-size:23px;margin:0;padding:9px 16px;background:var(--cab);color:#fff;border-radius:6px 6px 0 0;border-bottom:7px solid var(--mar2)}.pantry .cup h2 .v{width:34px;flex:none}.pantry .cup h2 small{font:600 17px var(--bd);margin-left:auto}
 .pantry .cup>div{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:4px 16px}.pantry .cup .tile{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}.pantry .cup .tile:last-child{border:0}
 /* Phones: a plain day row and smaller tile. Doors and knobs are for wide screens. */
 @container k (max-width:759px){
@@ -221,14 +221,14 @@ body:not([data-d=home]){background:#d9d6ce}
  .pantry .doors button{min-height:100px;padding:11px 14px 22px;box-shadow:inset 0 0 0 1px var(--cab2),inset 0 0 0 7px var(--cab),inset 1px 1px 0 8px var(--cab2),inset -1px -1px 0 8px var(--cab3)}
  .pantry .doors b{display:inline;font-size:21px}.pantry .doors small{font-size:17px;margin-left:6px}.pantry .doors .v{display:block;width:60px;height:60px;margin:5px auto 0}.pantry .doors .steam{stroke:#fff;opacity:.8}.pantry .doors [aria-pressed=true]{--b1:#627a5e;--b2:#4a6248}.pantry .doors [aria-pressed=true] .steam{stroke:var(--dink);opacity:.5}.pantry.night .doors [aria-pressed=true]{--b1:#2c4630;--b2:#1a271b;--b3:#f3f0e4}
  .pantry .doors button::after{width:12px;height:12px;margin-left:-6px;bottom:9px}
- .pantry .rec{padding-top:14px}.pantry .rec header>div:first-child{flex:1 1 440px}.pantry .rec header{display:flex;flex-wrap:wrap;row-gap:12px;justify-content:space-between;align-items:flex-end;gap:28px}.pantry .rec h2{font-size:29px}:is(.pantry,.enamel) .tools{margin:0;flex:none}:is(.pantry,.enamel) .tools button{font-size:16px;padding:0 14px}
+ .pantry .rec{padding-top:14px}.pantry .rec .tx{flex:1 1 400px}.pantry .rec header{display:flex;flex-wrap:wrap;row-gap:12px;justify-content:space-between;align-items:flex-end;gap:28px}.pantry .rec h2{font-size:29px}:is(.pantry,.enamel) .tools{margin:0;flex:none}:is(.pantry,.enamel) .tools button{font-size:16px;padding:0 14px}
  :is(.pantry,.enamel) .cook{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;margin-top:14px}
  :is(.pantry,.enamel) .sw{grid-column:2;grid-template-columns:1fr 1fr;margin:0}:is(.pantry,.enamel) .sw [data-x=ing]{display:none}
  :is(.pantry,.enamel) .pi{grid-column:1;grid-row:1/3;border-radius:6px;padding:18px 22px}:is(.pantry,.enamel) .pi h3{display:block;margin-bottom:6px}:is(.pantry,.enamel) .pi .ings{columns:2;column-gap:28px}:is(.pantry,.enamel) .pi li{break-inside:avoid}:is(.pantry,.enamel) .pi .ck{padding:8px 0;min-height:44px;font-size:18px;line-height:1.35}:is(.pantry,.enamel).bigt .pi .ck{font-size:21px}
  :is(.pantry,.enamel) .pd,:is(.pantry,.enamel) .pn{grid-column:2;grid-row:2;padding:14px 22px}:is(.pantry,.enamel) .cook[data-tab=note] .pd,:is(.pantry,.enamel) .cook:not([data-tab=note]) .pn{display:none}:is(.pantry,.enamel) .cook[data-tab=ing] .sw [data-x=dir]{background:var(--sel);color:var(--ons)}
  :is(.pantry,.enamel) .pn .ext{display:grid;grid-template-columns:1fr}
  :is(.pantry,.enamel) .one{min-height:116px}:is(.pantry,.enamel) .big{font-size:26px}
- .pantry .cups{display:block;columns:2;column-gap:28px}.pantry .cup{break-inside:avoid;padding-bottom:26px}
+ .pantry .cups{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 }
 .card .away h2{display:none}
 @container k (max-width:380px){.k h1{font-size:29px}.pantry .wall h1{font-size:23px}:is(.pantry,.enamel) .tools button{padding:0 8px;font-size:14px}}
@@ -277,4 +277,39 @@ body:not([data-d=home]){background:#d9d6ce}
  .pantry .doors>div{gap:8px}.pantry .doors button{padding:20px 12px 18px}.pantry .doors button::before{inset:8px 12px}.pantry .doors button::after{width:7px;height:7px;right:2.500px}
  .pantry .doors b{display:block;font-size:19px}.pantry .doors small{display:block;margin:2px 0 0}.pantry .doors .v{width:44px;height:44px;margin-top:9px}
 }
+/* Dinner plate beside the title */
+.pantry .shade{fill:#1a271b;opacity:.16}.pantry .p1{fill:#627a5e}.pantry .p2{fill:#fffefa}.pantry .p3{fill:#eef1e8}
+.pantry .plate{--b1:#8fa889;--b2:#627a5e;--b3:#b08a4e}
+.pantry.night .p1{fill:#c59a58}
+@container k (max-width:759px){
+ .pantry .rec header{display:flow-root}.pantry .rec .pl{float:right;width:100px;margin:-6px -4px 0 8px;shape-outside:circle(50%)}.pantry .rec h2{text-wrap:wrap}.pantry .tools{clear:right}
+ .pantry .doors button{min-height:46px;padding:4px 0}.pantry .doors b{font-size:18px}
+}
+@container k (min-width:760px){.pantry .rec .pl{order:3;flex:none;width:132px;margin:-4px 0}.pantry .rec header{align-items:center}}
+@container k (min-width:760px) and (max-width:999px){.pantry .doors .v{margin-top:11px}.pantry .rec h2{font-size:25px}.pantry .rec header{gap:18px}.pantry .rec .pl{width:112px}}
+/* Everyday buttons hold one spot under the days; the cook method uses the free space next to them. */
+:is(.pantry,.enamel) .seg{margin-left:auto}
+/* Phone: controls sit under the title. The title block keeps one height all week, so they never move. */
+@container k (max-width:759px){.pantry .tools{margin-top:10px}.pantry .rec h2{font-size:22px;line-height:1.14}.pantry .tm{font-size:16px;line-height:1.3}.pantry .rec .tx{display:flow-root;min-height:0}.pantry .rec h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.pantry.v-week .rec .tx{min-height:146px}.pantry.v-recipe .rec{padding-top:0}.pantry .bk{margin-top:-10px}.pantry .tb .full-t{display:none}.pantry .tb .aa{display:inline}}
+@container k (max-width:759px){:is(.pantry,.enamel) .tools :is(.tb,.seg){flex:none}:is(.pantry,.enamel) .tools button{padding:0 8px}}
+@container k (max-width:380px){:is(.pantry,.enamel) .tools{gap:5px}:is(.pantry,.enamel) .tools button{padding:0 6px}}
+@container k (min-width:760px){
+ .enamel .seg{margin-left:6px}
+ .pantry .rec header{flex-wrap:nowrap;align-items:flex-start}.pantry .rec .tx{order:1;flex:1 1 0}
+ .pantry .rec .tools{order:2;display:grid;grid-template-columns:auto auto;gap:8px;margin-top:6px}
+ .pantry .flip{grid-column:1/-1;margin:0;justify-content:center}
+}
+/* Cook method switch */
+@property --at{syntax:"<length>";inherits:true;initial-value:0px}
+.pantry .tools .flip{display:flex;align-items:center;gap:8px;margin-left:auto;padding:0;min-height:44px;font-weight:600;font-size:16px;color:var(--mut)}
+.pantry .flip i{--at:0px;position:relative;flex:none;width:50px;height:28px;border-radius:14px;background:var(--sel)}
+.pantry .flip i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px #0005;transform:translateX(var(--at))}
+.pantry .flip[aria-checked=true] i{--at:22px}
+.pantry .flip[aria-checked=false] span:first-child,.pantry .flip[aria-checked=true] span:last-child{color:var(--ink);font-weight:700}
+/* Recipe box: each category opens and closes */
+.pantry .cup h2 button{display:flex;align-items:center;gap:12px;width:calc(100% + 32px);margin:-9px -16px;padding:9px 16px;min-height:52px;font:inherit;color:inherit;text-align:left}
+.pantry .cup .chev{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pantry .cup [aria-expanded=true] .chev{transform:rotate(180deg)}
+.pantry .cup [hidden]{display:none}
+.pantry .cupall{display:block;margin:-14px 0 2px auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

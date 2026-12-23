@@ -40,8 +40,8 @@ const ico = {
 };
 
 /* ---------- state ---------- */
-const S = { d: "home", v: "week", day: "wed", slug: "air-fryer-chicken-tenders", night: {}, phone: false, big: false, awake: false, step: {}, tab: "ing", m: 0, done: { "i:air-fryer-chicken-tenders:0": 1, "i:air-fryer-chicken-tenders:8": 1, "i:air-fryer-chicken-tenders:9": 1, "s:air-fryer-chicken-tenders:0": 1 }, q: "", tag: "All", all: true };
-const KEYS = ["night", "big", "done", "step"];
+const S = { d: "home", v: "week", day: "wed", slug: "air-fryer-chicken-tenders", night: {}, phone: false, big: false, awake: false, step: {}, tab: "ing", m: 0, done: { "i:air-fryer-chicken-tenders:0": 1, "i:air-fryer-chicken-tenders:8": 1, "i:air-fryer-chicken-tenders:9": 1, "s:air-fryer-chicken-tenders:0": 1 }, q: "", tag: "All", all: true, shut: {} };
+const KEYS = ["night", "big", "done", "step", "shut"];
 try { const o = JSON.parse(localStorage.getItem("farmhouse-looks") || "{}"); for (const k of KEYS) if (o[k] !== undefined) S[k] = o[k]; } catch (e) {}
 const save = () => { try { localStorage.setItem("farmhouse-looks", JSON.stringify(Object.fromEntries(KEYS.map(k => [k, S[k]])))); } catch (e) {} };
 
@@ -58,7 +58,11 @@ const check = (key, body, extra = "") => `<li><button class="ck ${extra}" data-a
 const ings = r => `<ul class="ings">${r.ingredients.map((s, i) => { const [a, b] = amt(s); return check(`i:${r.slug}:${i}`, `<span class="am">${esc(a)}</span><span class="nm">${esc(b)}</span>`); }).join("")}</ul>`;
 const dirs = r => { const nx = nextStep(r); return `<ol class="dirs">${steps(r).map((s, i) => `<li><button class="st ${i === nx ? "now" : ""}" data-a="tick" data-x="s:${r.slug}:${i}" aria-pressed="${!!S.done[`s:${r.slug}:${i}`]}"><i>${i + 1}</i><span>${hot(s)}</span></button></li>`).join("")}</ol>`; };
 const hd = (t, r, p, n) => `<h3>${t}<small>${count(p, r, n)}/${n}</small></h3>`;
-const tools = r => `<div class="tools">${r.methods ? `<div class="seg" role="group" aria-label="Cook method">${r.methods.map((m, i) => `<button data-a="method" data-x="${i}" aria-pressed="${S.m === i}">${m.label}</button>`).join("")}</div>` : ""}<button class="tb" data-a="awake" aria-pressed="${S.awake}">Keep screen on</button><button class="tb" data-a="big" aria-pressed="${S.big}" aria-label="Bigger text"><span class="full-t">Bigger text</span><span class="aa" aria-hidden="true">Aa</span></button></div>`;
+const seg = r => `<div class="seg" role="group" aria-label="Cook method">${r.methods.map((m, i) => `<button data-a="method" data-x="${i}" aria-pressed="${S.m === i}">${m.label}</button>`).join("")}</div>`;
+// Painted Pantry's cook method: one switch with a name on each side.
+const flip = r => `<button class="flip" role="switch" data-a="method" data-x="${S.m ? 0 : 1}" aria-checked="${!!S.m}" aria-label="Cook in the ${r.methods[1].label.toLowerCase()} instead of the ${r.methods[0].label.toLowerCase()}"><span>${r.methods[0].label}</span><i></i><span>${r.methods[1].label}</span></button>`;
+// The two everyday buttons come first so they never shift; the cook method, when a recipe has one, follows.
+const tools = (r, pick = seg) => `<div class="tools"><button class="tb" data-a="awake" aria-pressed="${S.awake}">Keep screen on</button><button class="tb" data-a="big" aria-pressed="${S.big}" aria-label="Bigger text"><span class="full-t">Bigger text</span><span class="aa" aria-hidden="true">Aa</span></button>${r.methods ? pick(r) : ""}</div>`;
 const extras = r => `<div class="ext"><details class="nut"><summary>Nutrition <span>about ${r.n[0]} cal per serving</span></summary><dl>${["Calories","Protein","Carbs","Fiber","Fat","Sodium"].map((k, i) => `<div><dt>${k}</dt><dd>${r.n[i].toLocaleString("en-US")}${["", " g", " g", " g", " g", " mg"][i]}</dd></div>`).join("")}</dl><p>Per serving, with the recipe split 8 ways. ${esc(r.basis)}</p></details><aside><b>Your 4&amp;2 note</b> ${esc(r.note)}</aside><div class="fin"><button class="go" data-a="tick" data-x="cooked:${r.slug}" aria-pressed="${!!S.done["cooked:" + r.slug]}">${S.done["cooked:" + r.slug] ? "Cooked. Nice work" : "Mark as cooked"}</button><button class="tb" data-a="clear" data-x="${r.slug}">Clear checkmarks</button></div></div>`;
 const tags = r => `<p class="tags">${r.tags.map(t => `<span>${t}</span>`).join("")}</p>`;
 const NAV = [["week", "This week"], ["box", "Recipe box"], ["shop", "Shopping"]];
@@ -66,6 +70,7 @@ const nav = (cls) => `<nav class="${cls}" aria-label="Vernon Kitchen">${NAV.map(
 const weekHd = `<div class="whd"><div><h1>Week of Dec 21</h1><p>5 dinners, 2 nights at DD and Papa’s</p></div><div class="arr"><button data-a="soon" aria-label="Previous week">‹</button><button data-a="soon" aria-label="Next week">›</button></div></div>`;
 const when = d => `${d.name}, Dec ${d.date}${d.id === "wed" ? ", tonight" : ""}`;
 const away = d => `<div class="away">${pic("house")}<div><h2>${esc(d.away)}</h2><p>${esc(d.todo)}</p></div></div>`;
+const CUPS = [["Skillet", "skillet", "skillet"], ["Slow cooker", "slow", "slow cooker"], ["Soup pot", "soup", "soup"], ["Oven", "sheet", "oven"], ["Everything else", "jar", null]]; // name, picture, tag
 const TAGS = ["All", "chicken", "turkey", "beef", "soup", "skillet", "slow cooker", "oven", "pasta", "side dish", "make ahead", "air fryer", "pork", "sausage", "pizza", "casserole", "instant pot", "leftovers", "makes leftovers", "thanksgiving"];
 const inWeek = s => { const d = WEEK.find(d => d.slug === s); return d ? `<em>${d.short} dinner</em>` : ""; };
 const found = () => { const q = S.q.trim().toLowerCase(); return BOX.filter(r => (S.tag === "All" || r.tags.includes(S.tag)) && (!q || (r.title + " " + r.tags.join(" ") + " " + (r.ingredients || []).join(" ")).toLowerCase().includes(q))); };
@@ -99,9 +104,22 @@ const K = {
     box: () => { const G = [["Chicken", r => r.tags.includes("chicken")], ["Turkey", r => r.tags.includes("turkey")], ["Beef, pork and sausage", r => /beef|pork|sausage/.test(r.tags.join())], ["Pizza, sides and leftovers", () => true]]; let l = found(); const out = G.map(([t, f]) => { const a = l.filter(f); l = l.filter(r => !a.includes(r)); return a.length ? `<section class="file"><h2>${t}<small>${a.length}</small></h2><div>${a.map(r => `<button class="tile" data-a="open" data-x="${r.slug}"><strong>${esc(r.title)}</strong><small>${esc(r.time.split(" · ").slice(0, 2).join(" · "))}</small>${inWeek(r.slug)}</button>`).join("")}</div></section>` : ""; }).join(""); return `${boxHd}${chips()}<div class="files">${out || none}</div>`; }
   },
   pantry: {
-    recipe: (r, d) => `<article class="rec"><header><div>${d ? `<p class="wn">${when(d)}</p>` : back}<h2>${esc(r.title)}</h2><p class="tm">${esc(time(r))}</p></div>${tools(r)}</header>${cook(r)}</article>`,
-    week() { const d = day(S.day); return `<div class="wall">${weekHd}<div class="props" aria-hidden="true">${["boards", "herb", "crock", "herb"].map(k => pic(k)).join("")}</div></div><div class="doors"><div>${WEEK.map(w => `<button data-a="day" data-x="${w.id}" aria-pressed="${w.id === S.day}" aria-label="${esc(`${w.name}: ${w.slug ? bySlug(w.slug).title : w.away}`)}" title="${esc(w.slug ? bySlug(w.slug).title : w.away)}"><b>${w.short}</b><small>${w.date}</small>${pic(w.slug ? meal(bySlug(w.slug)) : "house")}</button>`).join("")}</div></div>${d.slug ? this.recipe(bySlug(d.slug), d) : away(d)}`; },
-    box: () => { const G = [["Skillet", "skillet", "skillet"], ["Slow cooker", "slow", "slow cooker"], ["Soup pot", "soup", "soup"], ["Oven", "sheet", "oven"], ["Everything else", "jar", null]]; let l = found(); const out = G.map(([t, v, g]) => { const a = l.filter(r => !g || r.tags.includes(g)); l = l.filter(r => !a.includes(r)); return a.length ? `<section class="cup"><h2>${pic(v)}${t}<small>${a.length}</small></h2><div>${a.map(r => `<button class="tile" data-a="open" data-x="${r.slug}"><strong>${esc(r.title)}</strong><small>${esc(r.time.split(" · ").slice(0, 2).join(" · "))}</small>${inWeek(r.slug)}</button>`).join("")}</div></section>` : ""; }).join(""); return `${boxHd}${chips()}<div class="cups">${out || none}</div>`; }
+    recipe: (r, d) => `<article class="rec">${d ? "" : back}<header><div class="pl">${plate(r)}</div><div class="tx">${d ? `<p class="wn">${when(d)}</p>` : ""}<h2>${esc(r.title)}</h2><p class="tm">${esc(time(r))}</p></div>${tools(r, flip)}</header>${cook(r)}</article>`,
+    week() { const d = day(S.day); return `<div class="wall">${weekHd}<div class="props" aria-hidden="true">${["boards", "herb", "crock", "herb"].map(k => pic(k)).join("")}</div></div><div class="doors"><div>${WEEK.map(w => `<button data-a="day" data-x="${w.id}" aria-pressed="${w.id === S.day}" aria-label="${esc(`${w.name}: ${w.slug ? bySlug(w.slug).title : w.away}`)}" title="${esc(w.slug ? bySlug(w.slug).title : w.away)}"><b>${w.short}</b>${pic(w.slug ? meal(bySlug(w.slug)) : "house")}</button>`).join("")}</div></div>${d.slug ? this.recipe(bySlug(d.slug), d) : away(d)}`; },
+    box: () => {
+      const all = S.tag === "All" && !S.q.trim(); // searching or filtering always shows its matches
+      let l = found();
+      const groups = CUPS.map(([t, v, g]) => { const a = l.filter(r => !g || r.tags.includes(g)); l = l.filter(r => !a.includes(r)); return { t, v, a }; }).filter(g => g.a.length);
+      const cup = ({ t, v, a }) => {
+        const open = !all || !S.shut[v], head = `${pic(v)}<span>${t}</span><small>${a.length}</small>`;
+        return `<section class="cup"><h2>${all ? `<button data-a="cup" data-x="${v}" aria-expanded="${open}" aria-controls="cup-${v}">${head}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>` : head}</h2><div id="cup-${v}"${open ? "" : " hidden"}>${a.map(r => `<button class="tile" data-a="open" data-x="${r.slug}"><strong>${esc(r.title)}</strong><small>${esc(r.time.split(" · ").slice(0, 2).join(" · "))}</small>${inWeek(r.slug)}</button>`).join("")}</div></section>`;
+      };
+      // Two fixed columns on wide screens, split where they balance best, so closing a box never moves another to the other side.
+      const size = g => g.reduce((n, x) => n + x.a.length + 1, 0);
+      let cut = 1; for (let i = 1; i < groups.length; i++) if (Math.abs(size(groups.slice(0, i)) - size(groups.slice(i))) < Math.abs(size(groups.slice(0, cut)) - size(groups.slice(cut)))) cut = i;
+      const any = groups.some(g => !S.shut[g.v]);
+      return `${boxHd}${chips()}${all ? `<button class="lk cupall" data-a="cups" data-x="${any ? "shut" : "open"}">${any ? "Close all" : "Open all"}</button>` : ""}${groups.length ? `<div class="cups"><div>${groups.slice(0, cut).map(cup).join("")}</div><div>${groups.slice(cut).map(cup).join("")}</div></div>` : none}`;
+    }
   }
 };
 const screen = (k, v) => v === "shop" ? shop() : v === "recipe" ? K[k].recipe(bySlug(S.slug)) : K[k][v]();
@@ -150,7 +168,14 @@ const A = {
   day(x) { S.day = x; S.m = 0; S.tab = "ing"; draw(); },
   tick(x) { if (S.done[x]) delete S.done[x]; else S.done[x] = 1; draw(); },
   clear(x) { for (const k in S.done) if (k.slice(2).startsWith(x + ":")) delete S.done[k]; delete S.step[x]; draw(); say("Checkmarks cleared."); },
-  method(x) { S.m = +x; draw(); }, tag(x) { S.tag = x; draw(); },
+  method(x) {
+    S.m = +x; draw();
+    const i = $("#app .flip i");
+    if (i && !matchMedia("(prefers-reduced-motion: reduce)").matches) i.animate([{ "--at": S.m ? "0px" : "22px" }, { "--at": S.m ? "22px" : "0px" }], { duration: 160, easing: "ease-out" });
+  },
+  cup(x) { if (S.shut[x]) delete S.shut[x]; else S.shut[x] = 1; draw(); },
+  cups(x) { S.shut = x === "shut" ? Object.fromEntries(CUPS.map(c => [c[1], 1])) : {}; draw(); },
+  tag(x) { S.tag = x; draw(); },
   big() { S.big = !S.big; draw(); }, awake() { S.awake = !S.awake; draw(); },
   night() { S.night[S.d] = !S.night[S.d]; draw(); }, phone() { S.phone = !S.phone; draw(); },
   goto(x) { S.step[cur()] = +x; S.all = false; draw(); settle(); },
