@@ -33,6 +33,10 @@ Static HTML/CSS/JS, no build step.
   `index.html` changes on the server (checked on load, on returning to the tab,
   and every 5 minutes; silent when offline).
 - `recipes/art.js` — the drawings. A recipe's tags pick its picture.
+- `recipes/snow.js` — falling snow, in December and January only. The Snow and
+  Evening colors switches are at the bottom of every page.
+- `recipes/manifest.webmanifest`, `recipes/icons/` — the name and icon used when
+  someone adds the page to a home screen.
 - `recipes/style.css` — the Painted Pantry design. Colors are the variables at
   the top, once for day and once for evening.
 

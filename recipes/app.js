@@ -120,9 +120,10 @@
 
   // ---------- what's showing ----------
   // Kept while the page is open: the tab, whether steps show as a list or one at a time, the step
-  // you're on per recipe, and the week last looked at. "mode" is a fallback when storage is blocked.
+  // you're on per recipe, and the week last looked at. "mode" and "snow" are fallbacks when storage is
+  // blocked.
 
-  var ui = { tab: "ing", all: true, step: {}, week: null, mode: null };
+  var ui = { tab: "ing", all: true, step: {}, week: null, mode: null, snow: null };
 
   // ---------- text size, day and evening ----------
 
@@ -146,11 +147,48 @@
   applyMode();
   if (deviceDark.addEventListener) deviceDark.addEventListener("change", function () { applyMode(); rerender(); });
 
-  // The sun and moon switch: in the header, or beside the week's name where a phone hides the header.
-  function skyHtml() {
-    return '<button class="sky" role="switch" data-act="sky" aria-checked="' + isEvening() + '" aria-label="Evening colors"><i>' +
+  // Snow falls in December and January. Off for anyone who has asked their device for less motion,
+  // unless they turn it on. "snow" is stored only once someone taps the switch.
+  function isSnowSeason() {
+    var month = today().getMonth();
+    return month === 11 || month === 0;
+  }
+
+  function isSnowing() {
+    if (!window.SNOW || !isSnowSeason()) return false;
+    var pick = store.get("snow", ui.snow);
+    return pick != null ? pick : !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function applySnow() {
+    if (window.SNOW) window.SNOW[isSnowing() ? "start" : "stop"]();
+  }
+  applySnow();
+
+  // ---------- adding the page to a home screen ----------
+  // Chrome and Edge say when the page can be installed; the footer then shows a button for it.
+
+  var installPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installPrompt = e;
+    renderSettings();
+  });
+  window.addEventListener("appinstalled", function () {
+    installPrompt = null;
+    renderSettings();
+  });
+
+  // The switches at the bottom of every page.
+  function renderSettings() {
+    var slot = document.querySelector(".settings");
+    if (!slot) return;
+    slot.innerHTML =
+      '<button class="setting" role="switch" data-act="sky" aria-checked="' + isEvening() + '"><span>Evening colors</span><i class="sky">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></i></button>';
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></i></button>' +
+      (window.SNOW && isSnowSeason() ? '<button class="setting" role="switch" data-act="snow" aria-checked="' + isSnowing() + '"><span>Snow</span><i class="knob"></i></button>' : "") +
+      (installPrompt ? '<button class="btn" data-act="install">Add to home screen</button>' : "");
   }
 
   var DONE_BADGE = '<svg class="did" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.5 3.5L17.5 8.5"/></svg>';
@@ -365,7 +403,7 @@
     var sub = plural(days.length, "dinner") + (nights ? ", " + plural(nights, "night") + (week.awayAt ? " at " + week.awayAt : " away") : "");
 
     var h = '<div class="wall">' + weekHeadHtml(week, "Week of " + fmt(s), sub, "#/week/") +
-      '<div class="props" aria-hidden="true">' + ["boards", "herb", "crock", "herb"].map(ART.pic).join("") + "</div>" + skyHtml() + "</div>";
+      '<div class="props" aria-hidden="true">' + ["boards", "herb", "crock", "herb"].map(ART.pic).join("") + "</div></div>";
 
     h += '<nav class="doors" aria-label="Days"><div>' + DAYS.map(function (d) {
       var r = week.days[d.key] && RECIPES[week.days[d.key]];
@@ -555,7 +593,7 @@
         return '<a href="#/' + n[0] + (n[0] === "shop" && ui.week ? "/" + ui.week : "") + '"' + (n[0] === tab ? ' aria-current="page"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + n[2] + '"/></svg><span>' + n[1] + "</span></a>";
       }).join("");
     });
-    document.querySelector(".sky-slot").innerHTML = skyHtml();
+    renderSettings();
   }
 
   // Re-render in place (used after checking things off), keeping the scroll position and the focus.
@@ -674,7 +712,17 @@
       store.set("mode", ui.mode);
       applyMode();
       rerender();
-      slide(".sky i", isEvening(), "26px");
+      slide(".sky", isEvening(), "26px");
+    } else if (act === "snow") {
+      ui.snow = !isSnowing();
+      store.set("snow", ui.snow);
+      applySnow();
+      rerender();
+      slide(".knob", isSnowing(), "22px");
+    } else if (act === "install") {
+      if (installPrompt) installPrompt.prompt();
+      installPrompt = null; // a prompt can only be used once
+      renderSettings();
     } else if (act === "shop") {
       var got = store.get(ui.week + ":shop", []);
       var had = got.indexOf(b.dataset.item);
