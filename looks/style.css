@@ -46,7 +46,7 @@ body:not([data-d=home]){background:#d9d6ce}
 .lap{display:block;left:0;top:18px;width:560px;height:396px;border-radius:14px;border:9px solid #1c1c1a}.lap .fr{width:1200px;height:840px;transform:scale(.4517);transform-origin:0 0;overflow:hidden}.ph{left:auto;right:0;transform:none}.shots{max-width:680px}}
 @media(min-width:900px) and (max-width:1150px){.lap{display:none}.ph{left:50%;transform:translateX(-50%)}}
 .l-enamel{background:#1d3f94;color:#fff}.l-enamel h2,.l-enamel .t1{font-family:Rokkitt,serif;font-weight:800}.l-enamel .open{background:#fff;color:#1d3f94}
-.l-card{background:#f8d978;color:#33211a}.l-card h2,.l-card .t1{font-family:"Bree Serif",serif;font-weight:400}.l-card .open{background:#bf2c25;color:#fff}.l-card{font-family:"Nunito Sans",sans-serif}
+.l-card{background:#e2cfa4;color:#3a2718}.l-card h2,.l-card .t1{font-family:"Oleo Script",serif;font-weight:400}.l-card .open{background:#a92a20;color:#fff}.l-card{font-family:Domine,serif}
 .l-pantry{background:#627a5e;color:#fff}.l-pantry h2,.l-pantry .t1{font-family:Vollkorn,serif;font-weight:700}.l-pantry .open{background:#fbf8ef;color:#24331f}.l-pantry{font-family:"Source Sans 3",sans-serif}
 
 /* Skeleton shared by the three kitchens. Layout answers to the kitchen's own width. */
@@ -118,35 +118,20 @@ body:not([data-d=home]){background:#d9d6ce}
 .enamel.night{--bg:#14244f;--ink:#fff;--mut:#b6c4ea;--card:#1b2f64;--line:#4a62a6;--soft:#263d7a;--acc:#ffb09e;--sel:#5f86e4;--ons:#0c1838;--fld:#0d1a3d;--b1:#7d9ff0;--b2:#3d5fb4;--b3:#f2f6ff;--gl:#a9c2ee;background-image:radial-gradient(#fff6 1px,transparent 1.600px),radial-gradient(#fff4 .8px,transparent 1.400px);background-size:47px 53px,31px 37px;background-position:0 0,13px 19px}
 .enamel .top{border-bottom:5px solid #fff;box-shadow:0 5px 0 var(--sel);margin-bottom:5px}
 .enamel nav button[aria-current]{background:#fff;color:#1d3f94}.enamel .nb button{border-radius:12px;margin:5px}
-.enamel .plates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:20px}
-.enamel .plates button{text-align:center;font-size:16px;padding-bottom:4px}
-.enamel .plates span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--card);border:3px solid var(--sel);padding:19%;margin-bottom:4px}
-.enamel .plates [aria-pressed=true] span{background:#ffd873;box-shadow:0 0 0 3px #c83a22;border-color:#fff}.enamel .plates [aria-pressed=true] b{color:var(--acc)}
-.enamel .pl{position:absolute;width:188px;top:-38px;right:-34px}
-.enamel .hero{position:relative;overflow:hidden;border-radius:24px;background:var(--soft);padding:34px 16px 18px;border:3px solid var(--sel)}
-.enamel .shade{fill:#14244f;opacity:.2}.enamel .p1{fill:#1d3f94}.enamel .p2{fill:#fff}.enamel .p3{fill:#eef2fa}
 .beans path{fill:none;stroke:#4f8a34;stroke-width:9;stroke-linecap:round}.s1{fill:#f08a35}.s2{fill:#c2601b}.tenders .t1{fill:#e0a04a}.t2{fill:#a9682a}.t3{fill:none;stroke:#fbd592;stroke-width:3.500;stroke-linecap:round}.ram1{fill:#fff}.ram2{fill:#a9b6d3}.ranch{fill:#fdf6de}.herb{fill:#5f8f3e}
-.enamel .tags span{background:var(--card)}
-.enamel .sw{position:sticky;top:52px;z-index:4;display:grid;grid-template-columns:1fr 1fr;margin:16px 0 10px;border-radius:14px;overflow:hidden;border:3px solid var(--sel);background:var(--card)}
-.frame .enamel .sw{top:0}
-.enamel .sw button{min-height:52px;text-align:center;font-weight:700}.enamel .sw small{font-weight:500}.enamel .sw [aria-pressed=true]{background:var(--sel);color:var(--ons)}
-.enamel .grid{display:grid;gap:12px}
-.enamel .tile{display:flex;gap:14px;align-items:center;padding:12px 14px;border:3px solid var(--line);border-radius:18px;background:var(--card)}.enamel .tile .v{width:62px;flex:none}.enamel .tile>span{flex:1}
-@container k (max-width:759px){.enamel .two[data-part=ing] .pd,.enamel .two[data-part=dir] .pi,.enamel .two h3{display:none}}
-@container k (min-width:760px){
- .enamel .plates{gap:22px;margin:4px 0 28px;max-width:940px}.enamel .plates button{font-size:19px}
- .enamel .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);align-items:center;padding:28px 34px;gap:30px}.enamel .pl{position:static;order:2;width:125%;margin:-70px 0}
- .enamel .sw{display:none}.enamel .two{margin-top:30px}
- .enamel .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.enamel .tile{flex-direction:column;align-items:flex-start;padding:20px}.enamel .tile .v{width:88px}
-}
-
-@container k (max-width:759px){.enamel .hero .wn,.enamel .hero .bk{max-width:150px;line-height:1.3}.enamel .hero .wn,.enamel .hero .bk{min-height:104px;display:flex;align-items:flex-end}}
+.enamel .plates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.enamel .plates button{text-align:center;font-size:15px;line-height:1.3}
+.enamel .plates span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--card);border:3px solid var(--sel);padding:15%;margin-bottom:3px}
+.enamel .plates [aria-pressed=true] span{background:#ffd873;box-shadow:0 0 0 3px #c83a22;border-color:#fff;--b1:#1d3f94;--b2:#14244f}.enamel .plates [aria-pressed=true] b{color:var(--acc)}
+.enamel .hero{display:flow-root;border-radius:18px;background:var(--soft);padding:12px 14px 14px;border:3px solid var(--sel);margin-top:12px;overflow:hidden}
+.enamel .pl{float:right;width:150px;margin:-34px -36px 2px 8px;shape-outside:circle(50%)}
+.enamel .shade{fill:#14244f;opacity:.2}.enamel .p1{fill:#1d3f94}.enamel .p2{fill:#fff}.enamel .p3{fill:#eef2fa}
+.enamel .plate{--b1:#3d66c4;--b2:#1d3f94;--b3:#ffd873}
+.enamel .grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.enamel .tile{display:flex;flex-direction:column;gap:8px;padding:12px;border:3px solid var(--line);border-radius:18px;background:var(--card)}.enamel .tile .v{width:52px;flex:none}.enamel .tile strong{font-size:17px}.enamel .tile small{font-size:15px}
 /* 2. Sunday Card */
-.card{--hd:"Bree Serif",Georgia,serif;--hw:400;--bd:"Nunito Sans",system-ui,sans-serif;--r:8px;--bg:#f8d978;--ink:#33211a;--mut:#6b5243;--card:#fffdf5;--line:#d9c69a;--soft:#fbeebf;--acc:#b0241e;--acb:#bf2c25;--ona:#fff;--sel:#bf2c25;--ons:#fff;--fld:#fffdf5;--onf:#8f1a15;--rule:#a9cbe0;--g:#bf2c25;--gw:#fffdf5;--b1:#5d9bbf;--b2:#33607c;--b3:#fff;--gl:#d5e8ef}
-.card.night{--bg:#3a1417;--ink:#fdeccb;--mut:#d9b99c;--card:#4f1f21;--line:#8a4b48;--soft:#66302c;--acc:#ffc857;--acb:#f3c14f;--ona:#33160f;--sel:#f3c14f;--ons:#33160f;--fld:#2a0d10;--onf:#fdeccb;--rule:#7a4442;--g:#7d2322;--gw:#c98b80}
-.card.night .ck[aria-pressed=true] i,.card.night .ck[data-on] i{filter:none;background-color:#9a5a1c;border-color:#f3c14f}
-.card .top::after{content:"";position:absolute;left:0;right:0;top:64px;height:112px;z-index:0;background:linear-gradient(90deg,var(--g) 50%,transparent 0) 0 0/28px 28px,linear-gradient(var(--g) 50%,transparent 0) 0 0/28px 28px,var(--gw);background-blend-mode:normal;opacity:1}
-.card .top::after{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--g) 60%,transparent) 0 14px,transparent 14px 28px),repeating-linear-gradient(color-mix(in srgb,var(--g) 60%,transparent) 0 14px,transparent 14px 28px),var(--gw)}
+.card{--hd:"Oleo Script",Georgia,cursive;--hw:400;--bd:Domine,Georgia,serif;--r:6px;--bg:#e2cfa4;--ink:#3a2718;--mut:#6a4f38;--card:#f1e2bd;--line:#c9ae78;--soft:#e8d3a1;--acc:#96241b;--acb:#a92a20;--ona:#fff6df;--sel:#a92a20;--ons:#fff6df;--fld:#a92a20;--onf:#fff1cf;--rule:#c4b48a;--g:#a92a2028;--b1:#2f7470;--b2:#1f5350;--b3:#f1e2bd;--gl:#c5d6c4;--stain:#b98a3f;font-size:17px}
+.card.night{--bg:#2b1710;--ink:#f6e6c3;--mut:#d3b78e;--card:#46301f;--line:#7a5a3a;--soft:#5a402a;--acc:#f3b36b;--acb:#c4442f;--ona:#fff6df;--sel:#c4442f;--ons:#fff6df;--fld:#5e1912;--onf:#fbe6bd;--rule:#6d5135;--g:#a92a2040;--b1:#5fa39d;--b2:#37716d;--stain:#1c0f08}
 .card main{position:relative;z-index:1}
 .card .whd,.card .bhd{background:var(--card);border-radius:8px;padding:12px 14px;box-shadow:0 2px 0 #0002}
 .card .whd{margin-bottom:22px}
@@ -166,8 +151,23 @@ body:not([data-d=home]){background:#d9d6ce}
 .card .file>div{background:var(--card);border-radius:10px;box-shadow:0 3px 0 var(--line),0 6px 0 var(--card),0 9px 0 var(--line);border-top:4px solid var(--acb);padding:0 16px}
 .card .file .tile{display:block;width:100%;padding:13px 0;border-bottom:1px solid var(--rule)}.card .file .tile:last-child{border:0}
 .card .shp h3{font-family:var(--hd);font-weight:400;font-size:23px;color:var(--acc)}.card .sgr section{border:0;border-top:4px solid var(--acb)}
-@container k (min-width:760px){.card .top::after{top:70px;height:100px}.card .whd,.card .bhd{padding:16px 24px}.card .tabs{padding:0 24px;gap:8px;max-width:820px}.card .rec{padding:26px 34px 32px}.card .files{display:block;columns:2;column-gap:24px}.card .file{break-inside:avoid;padding-bottom:28px}.card .ck .am{width:96px}}
-
+@container k (min-width:760px){.card .whd,.card .bhd{padding:16px 24px}.card .tabs{padding:0 24px;gap:8px;max-width:820px}.card .rec{padding:26px 34px 32px}.card .files{display:block;columns:2;column-gap:24px}.card .file{break-inside:avoid;padding-bottom:28px}.card .ck .am{width:96px}}
+/* faded cloth, aged paper */
+.card{background-image:repeating-linear-gradient(90deg,var(--g) 0 16px,transparent 16px 32px),repeating-linear-gradient(var(--g) 0 16px,transparent 16px 32px)}
+.card.kit{background-image:none;background-color:var(--card)}
+.card .top{border-bottom:4px double var(--onf)}.card .brand{font-size:29px}
+.card .rec,.card .sgr section,.card .file>div,.card .whd,.card .bhd{background-color:var(--card);background-image:radial-gradient(circle at 92% 8%,color-mix(in srgb,var(--stain) 26%,transparent),transparent 90px),radial-gradient(circle at 6% 96%,color-mix(in srgb,var(--stain) 30%,transparent),transparent 130px),radial-gradient(circle at 70% 55%,color-mix(in srgb,var(--stain) 9%,transparent),transparent 220px);box-shadow:inset 0 0 26px color-mix(in srgb,var(--stain) 38%,transparent),0 3px 8px #3a271840}
+.card .rec{border-radius:4px;border-top:4px solid var(--acb)}
+.card nav button[aria-current]{background:var(--onf);color:#8c2018}.card .nb{border-top:3px solid var(--onf)}
+.card .rec header{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:4px double var(--acb)}.card .rec header>div{flex:1}
+.card .spot{width:74px;flex:none}.card .away{padding:12px 0}
+.card .rec h2{color:var(--acc);font-size:31px;line-height:1.12}.card .whd h1{color:var(--acc)}
+.card .two h3,.card .shp h3{font-size:27px}.card h3 small{font-family:var(--bd)}
+.card .chips button{background:var(--card)}.card .chips [aria-pressed=true]{background:var(--sel)}
+.card .tabs button{background:var(--soft)}.card .tabs [aria-pressed=true]{background:var(--acb)}
+.card .file h2{font-size:24px}.card .safe{background:var(--card);color:var(--mut);padding:10px 14px;border-radius:4px}
+.card .nt button{color:var(--onf)}.card .nt button[aria-current]{color:#8c2018}
+@container k (min-width:760px){.card .rec h2{font-size:42px}.card .spot{width:120px}.card .brand{font-size:34px}}
 /* 3. Painted Pantry: colors taken from David's kitchen photo */
 .pantry{--hd:Vollkorn,Georgia,serif;--hw:700;--bd:"Source Sans 3",system-ui,sans-serif;--r:6px;--bg:#f5f6f0;--ink:#24331f;--mut:#52634d;--card:#fffefa;--line:#c3d0bc;--soft:#e1eadb;--acc:#8c4a25;--acb:#627a5e;--ona:#fff;--sel:#627a5e;--ons:#fff;--fld:#627a5e;--onf:#fff;--cab:#627a5e;--cab2:#4a6248;--cab3:#869e80;--door:#fffefa;--dink:#24331f;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 1h56M0 29h56M1 0v28M29 28v28' stroke='%23e6e3d9' stroke-width='2'/%3E%3C/svg%3E");--mar:#e9e6df;--mar2:#c9c4b9;--brass:#b08a4e;--wd1:#c1905f;--wd2:#93623b;--b1:#fbf8ef;--b2:#9db896;--b3:#b08a4e;--gl:#e0ebdc;font-size:19px}
 .pantry.night{--bg:#1a271b;--ink:#f3f0e4;--mut:#b7c8b2;--card:#263727;--line:#486048;--soft:#365037;--acc:#e6b77c;--acb:#c59a58;--ona:#231d10;--sel:#c59a58;--ons:#231d10;--fld:#2c4630;--cab:#3c5b40;--cab2:#28402c;--cab3:#587a5a;--door:#c59a58;--dink:#231d10;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 1h56M0 29h56M1 0v28M29 28v28' stroke='%232f4331' stroke-width='2'/%3E%3C/svg%3E");--mar:#8d8a81;--mar2:#6b685f}
@@ -190,29 +190,29 @@ body:not([data-d=home]){background:#d9d6ce}
 .pantry .doors [aria-pressed=true]{background:var(--door);color:var(--dink);box-shadow:inset 0 0 0 3px var(--brass)}
 .pantry .bk,.card .bk,.enamel .bk{min-height:44px;font-weight:700;color:var(--acc)}
 .pantry .rec{padding-top:12px}.pantry .rec h2{font-size:24px;margin:2px 0 4px}.pantry .tm{font-size:17px;line-height:1.35}.pantry .rec .wn{font-size:17px;line-height:1.3}
-.pantry .tools{flex-wrap:nowrap;gap:6px;margin-top:10px}.pantry .tools button{padding:0 10px;font-size:15px;white-space:nowrap;min-height:44px}
-.pantry .sw{display:grid;grid-template-columns:1fr 1.350fr .7fr;gap:4px;margin-top:12px;position:relative;z-index:1}
-.pantry .sw button{min-height:46px;text-align:center;font-weight:700;font-size:17px;border-radius:6px 6px 0 0;background:var(--soft);border:2px solid var(--line);border-bottom:0}.pantry .sw small{font-size:15px;font-weight:600}
-.pantry .sw [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--ons)}
-.pantry .pi,.pantry .pd,.pantry .pn{background:var(--card);border:2px solid var(--sel);border-radius:0 0 6px 6px;padding:14px}
-.pantry .pi h3{display:none}.pantry .pn .ext{margin-top:12px}
-.pantry .rail{display:flex;gap:4px;margin-bottom:12px}.pantry .rail button{flex:1;height:44px;max-width:52px;text-align:center;font-weight:700;border-radius:5px;background:var(--soft)}.pantry .rail .past{background:var(--line);color:var(--mut)}.pantry .rail .now{background:var(--acb);color:var(--ona)}
-.pantry .one{min-height:120px}.pantry .one .wn{font-size:17px}.pantry .big{font-size:23px;line-height:1.3;font-weight:600;margin-top:2px}.pantry .big b{color:var(--acc);font-weight:700}
-.pantry.bigt .one .big{font-size:30px}
-.pantry .pd .nx{color:var(--mut);font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pantry .lk{min-height:44px;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px}
-.pantry .cook{scroll-margin-top:60px}.frame .pantry .cook{scroll-margin-top:8px}
-.pantry .bar{display:flex;gap:8px;padding:6px 0;margin-bottom:8px;background:var(--card)}.pantry .bar>*{min-height:56px}.pantry .bar .go{flex:1;font-size:20px}
+:is(.pantry,.enamel) .tools{flex-wrap:nowrap;gap:6px;margin-top:10px}:is(.pantry,.enamel) .tools button{padding:0 10px;font-size:15px;white-space:nowrap;min-height:44px}
+:is(.pantry,.enamel) .sw{display:grid;grid-template-columns:1.350fr 1fr .7fr;gap:4px;margin-top:12px;position:relative;z-index:1}
+:is(.pantry,.enamel) .sw button{min-height:46px;text-align:center;font-weight:700;font-size:17px;border-radius:6px 6px 0 0;background:var(--soft);border:2px solid var(--line);border-bottom:0}:is(.pantry,.enamel) .sw small{font-size:15px;font-weight:600}
+:is(.pantry,.enamel) .sw [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--ons)}
+:is(.pantry,.enamel) .pi,:is(.pantry,.enamel) .pd,:is(.pantry,.enamel) .pn{background:var(--card);border:2px solid var(--sel);border-radius:0 0 6px 6px;padding:14px}
+:is(.pantry,.enamel) .pi h3{display:none}:is(.pantry,.enamel) .pn .ext{margin-top:12px}
+:is(.pantry,.enamel) .rail{display:flex;gap:4px;margin-bottom:12px}:is(.pantry,.enamel) .rail button{flex:1;height:44px;max-width:52px;text-align:center;font-weight:700;border-radius:5px;background:var(--soft)}:is(.pantry,.enamel) .rail .past{background:var(--line);color:var(--mut)}:is(.pantry,.enamel) .rail .now{background:var(--acb);color:var(--ona)}
+:is(.pantry,.enamel) .one{min-height:120px}:is(.pantry,.enamel) .one .wn{font-size:17px}:is(.pantry,.enamel) .big{font-size:23px;line-height:1.3;font-weight:600;margin-top:2px}:is(.pantry,.enamel) .big b{color:var(--acc);font-weight:700}
+:is(.pantry,.enamel).bigt .one .big{font-size:30px}
+:is(.pantry,.enamel) .pd .nx{color:var(--mut);font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(.pantry,.enamel) .lk{min-height:44px;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+:is(.pantry,.enamel) .cook{scroll-margin-top:60px}.frame :is(.pantry,.enamel) .cook{scroll-margin-top:8px}
+:is(.pantry,.enamel) .bar{display:flex;gap:8px;padding:6px 0;margin-bottom:8px;background:var(--card)}:is(.pantry,.enamel) .bar>*{min-height:56px}:is(.pantry,.enamel) .bar .go{flex:1;font-size:20px}
 .pantry .cups{display:grid;gap:24px}.pantry .cup h2{display:flex;align-items:center;gap:12px;font-size:23px;margin:0;padding:9px 16px;background:var(--cab);color:#fff;border-radius:6px 6px 0 0;border-bottom:7px solid var(--mar2)}.pantry .cup h2 .v{width:34px;flex:none}.pantry .cup h2 small{font:600 17px var(--bd);margin-left:auto}
 .pantry .cup>div{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:4px 16px}.pantry .cup .tile{display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}.pantry .cup .tile:last-child{border:0}
-/* Phones: a plain day row. Doors, knobs and tile are for wide screens. */
+/* Phones: a plain day row and smaller tile. Doors and knobs are for wide screens. */
 @container k (max-width:759px){
- .pantry .wall{background:var(--card)}.pantry .props .v:first-child{display:none}
+ .pantry .wall{background-size:44px 44px}.pantry .props .v:first-child{display:none}
  .pantry .doors{border-top:0;box-shadow:none}.pantry .doors>div{gap:2px;padding:6px 0}
  .pantry .doors button{min-height:52px;padding:6px 0;background:none;box-shadow:none;border-radius:8px}.pantry .doors button::after{display:none}
  .pantry .doors [aria-pressed=true]{background:var(--door);box-shadow:none}
 }
-@container k (max-width:759px){.pantry.v-week .top,.pantry .one .wn{display:none}.pantry .wall{border-top:8px solid var(--cab)}.pantry .cook[data-tab=dir]>:is(.pi,.pn),.pantry .cook[data-tab=ing]>:is(.pd,.pn),.pantry .cook[data-tab=note]>:is(.pi,.pd){display:none}.pantry .ings .ck{padding:9px 0;min-height:44px}}
+@container k (max-width:759px){.pantry.v-week .top,:is(.pantry,.enamel) .one .wn{display:none}.pantry .wall{border-top:8px solid var(--cab)}:is(.pantry,.enamel) .cook[data-tab=dir]>:is(.pi,.pn),:is(.pantry,.enamel) .cook[data-tab=ing]>:is(.pd,.pn),:is(.pantry,.enamel) .cook[data-tab=note]>:is(.pi,.pd){display:none}.pantry .ings .ck{padding:9px 0;min-height:44px}}
 @container k (min-width:760px){
  .pantry .wall,.pantry .doors{padding-left:max(24px,calc(50cqw - 576px));padding-right:max(24px,calc(50cqw - 576px))}
  .pantry .wall{margin-top:-28px;min-height:86px}.pantry .wall .whd{padding:9px 0}.pantry .wall h1{font-size:34px}.pantry .wall .whd p{font-size:18px}
@@ -221,15 +221,60 @@ body:not([data-d=home]){background:#d9d6ce}
  .pantry .doors button{min-height:100px;padding:11px 14px 22px;box-shadow:inset 0 0 0 1px var(--cab2),inset 0 0 0 7px var(--cab),inset 1px 1px 0 8px var(--cab2),inset -1px -1px 0 8px var(--cab3)}
  .pantry .doors b{display:inline;font-size:21px}.pantry .doors small{font-size:17px;margin-left:6px}.pantry .doors .v{display:block;width:60px;height:60px;margin:5px auto 0}.pantry .doors .steam{stroke:#fff;opacity:.8}.pantry .doors [aria-pressed=true]{--b1:#627a5e;--b2:#4a6248}.pantry .doors [aria-pressed=true] .steam{stroke:var(--dink);opacity:.5}.pantry.night .doors [aria-pressed=true]{--b1:#2c4630;--b2:#1a271b;--b3:#f3f0e4}
  .pantry .doors button::after{width:12px;height:12px;margin-left:-6px;bottom:9px}
- .pantry .rec{padding-top:14px}.pantry .rec header>div:first-child{flex:1 1 440px}.pantry .rec header{display:flex;flex-wrap:wrap;row-gap:12px;justify-content:space-between;align-items:flex-end;gap:28px}.pantry .rec h2{font-size:29px}.pantry .tools{margin:0;flex:none}.pantry .tools button{font-size:16px;padding:0 14px}
- .pantry .cook{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;margin-top:14px}
- .pantry .sw{grid-column:2;grid-template-columns:1fr 1fr;margin:0}.pantry .sw [data-x=ing]{display:none}
- .pantry .pi{grid-column:1;grid-row:1/3;border-radius:6px;padding:18px 22px}.pantry .pi h3{display:block;margin-bottom:6px}.pantry .pi .ings{columns:2;column-gap:28px}.pantry .pi li{break-inside:avoid}.pantry .pi .ck{padding:8px 0;min-height:44px;font-size:18px;line-height:1.35}.pantry.bigt .pi .ck{font-size:21px}
- .pantry .pd,.pantry .pn{grid-column:2;grid-row:2;padding:14px 22px}.pantry .cook[data-tab=note] .pd,.pantry .cook:not([data-tab=note]) .pn{display:none}.pantry .cook[data-tab=ing] .sw [data-x=dir]{background:var(--sel);color:var(--ons)}
- .pantry .pn .ext{display:grid;grid-template-columns:1fr}
- .pantry .one{min-height:116px}.pantry .big{font-size:26px}
+ .pantry .rec{padding-top:14px}.pantry .rec header>div:first-child{flex:1 1 440px}.pantry .rec header{display:flex;flex-wrap:wrap;row-gap:12px;justify-content:space-between;align-items:flex-end;gap:28px}.pantry .rec h2{font-size:29px}:is(.pantry,.enamel) .tools{margin:0;flex:none}:is(.pantry,.enamel) .tools button{font-size:16px;padding:0 14px}
+ :is(.pantry,.enamel) .cook{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;margin-top:14px}
+ :is(.pantry,.enamel) .sw{grid-column:2;grid-template-columns:1fr 1fr;margin:0}:is(.pantry,.enamel) .sw [data-x=ing]{display:none}
+ :is(.pantry,.enamel) .pi{grid-column:1;grid-row:1/3;border-radius:6px;padding:18px 22px}:is(.pantry,.enamel) .pi h3{display:block;margin-bottom:6px}:is(.pantry,.enamel) .pi .ings{columns:2;column-gap:28px}:is(.pantry,.enamel) .pi li{break-inside:avoid}:is(.pantry,.enamel) .pi .ck{padding:8px 0;min-height:44px;font-size:18px;line-height:1.35}:is(.pantry,.enamel).bigt .pi .ck{font-size:21px}
+ :is(.pantry,.enamel) .pd,:is(.pantry,.enamel) .pn{grid-column:2;grid-row:2;padding:14px 22px}:is(.pantry,.enamel) .cook[data-tab=note] .pd,:is(.pantry,.enamel) .cook:not([data-tab=note]) .pn{display:none}:is(.pantry,.enamel) .cook[data-tab=ing] .sw [data-x=dir]{background:var(--sel);color:var(--ons)}
+ :is(.pantry,.enamel) .pn .ext{display:grid;grid-template-columns:1fr}
+ :is(.pantry,.enamel) .one{min-height:116px}:is(.pantry,.enamel) .big{font-size:26px}
  .pantry .cups{display:block;columns:2;column-gap:28px}.pantry .cup{break-inside:avoid;padding-bottom:26px}
 }
 .card .away h2{display:none}
-@container k (max-width:380px){.k h1{font-size:29px}.pantry .wall h1{font-size:23px}.pantry .tools button{padding:0 8px;font-size:14px}}
+@container k (max-width:380px){.k h1{font-size:29px}.pantry .wall h1{font-size:23px}:is(.pantry,.enamel) .tools button{padding:0 8px;font-size:14px}}
+/* Enamelware's own finish on the shared cooking panel */
+.enamel .rec h2{font-size:25px;margin:2px 0 5px;text-wrap:wrap}.enamel .rec .wn{font-size:17px;line-height:1.3}.enamel .tm{font-size:17px;line-height:1.35}
+.enamel .sw button{border-radius:14px 14px 0 0}.enamel .pi,.enamel .pd,.enamel .pn{border-width:3px;border-radius:0 0 14px 14px}
+.enamel .sw [aria-pressed=true]{color:var(--ons)}.enamel .rail button{border-radius:50%;height:auto;aspect-ratio:1;max-width:44px}.enamel .rail .now{background:var(--acb);color:var(--ona)}
+.enamel .big{font-weight:600}
+@container k (max-width:759px){
+ .enamel.v-week .top,.enamel .one .wn{display:none}
+ .enamel .wk .whd{margin:-18px -16px 12px;padding:9px 16px 8px;background:var(--fld);color:#fff;border-bottom:4px solid var(--bg);box-shadow:0 4px 0 var(--sel)}
+ .enamel .wk .whd h1{font-size:25px}.enamel .wk .whd p{color:#dbe5ff;font-size:16px;line-height:1.3}.enamel .wk .arr button{background:none;color:#fff;border-color:#8ea6e0}
+ .enamel .tools{clear:right}
+}
+@container k (min-width:760px){
+ .enamel main{padding-top:18px}
+ .enamel .wk{display:flex;align-items:center;justify-content:space-between;gap:36px}.enamel .wk .whd{display:block;flex:none;margin:0}.enamel .wk .whd h1{font-size:36px}.enamel .arr{margin-top:8px}.enamel .arr button{height:44px}
+ .enamel .plates{flex:0 1 760px;gap:16px}.enamel .plates button{font-size:18px}
+ .enamel .hero{position:relative;display:block;padding:20px 330px 20px 26px;margin-top:16px;min-height:176px}.enamel .pl{float:none;position:absolute;right:-24px;top:50%;width:330px;margin:-165px 0 0}
+ .enamel .rec h2{font-size:33px;text-wrap:balance}.enamel .tools{margin-top:12px}
+ .enamel .pi{border-radius:14px}
+ .enamel .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.enamel .tile{padding:18px}.enamel .tile .v{width:76px}
+}
+@container k (max-width:380px){.enamel .tools button{padding:0 8px;font-size:14px}}
+.v .bone{fill:#f3e6c4;stroke:#8a6a3c;stroke-width:2.500;stroke-opacity:.55}
+.k .aa{display:none}.k .st b,.k .big b{white-space:nowrap}
+.card .spot{background:#2f7470;border-radius:50%;padding:13px;--b1:#f1e2bd;--b2:#d9b06a;--b3:#c4442f;--mut:#f1e2bd}
+@container k (min-width:760px){.card .spot{padding:20px;order:2}}
+@container k (max-width:759px){
+ .enamel .full-t{display:none}.enamel .aa{display:inline;font-size:18px}.enamel .wk .whd p{font-size:15px}
+ .card .rec header{display:flow-root}.card .spot{float:right;width:78px;margin:0 0 4px 8px}.card .rec header>div{display:contents}.card .rec h2{font-size:28px;text-wrap:wrap}
+}
+/* Cupboard doors on wide screens: one quiet panel line, clear margins, knob out on the frame. */
+@container k (min-width:760px){
+ .pantry .doors{background:color-mix(in srgb,var(--cab) 55%,var(--cab2))}
+ .pantry .doors>div{gap:12px;padding:14px 0}
+ .pantry .doors button{min-height:0;padding:22px 18px 20px;background:var(--cab);border-radius:4px;box-shadow:0 1px 3px #0003}
+ .pantry .doors button::before{content:"";position:absolute;inset:9px 16px;border-radius:3px;border:1.500px solid color-mix(in srgb,var(--cab2) 60%,transparent)}
+ .pantry .doors button::after{left:auto;right:3.500px;top:50%;bottom:auto;width:9px;height:9px;margin:-4.500px 0 0}
+ .pantry .doors b{font-size:20px}.pantry .doors small{font-size:16px}
+ .pantry .doors .v{width:54px;height:54px;margin:12px auto 0}
+ .pantry .doors [aria-pressed=true]{background:var(--door);box-shadow:0 0 0 2px var(--brass),0 2px 6px #0003}
+ .pantry .doors [aria-pressed=true]::before{border-color:color-mix(in srgb,var(--dink) 18%,transparent)}
+}
+@container k (min-width:760px) and (max-width:999px){
+ .pantry .doors>div{gap:8px}.pantry .doors button{padding:20px 12px 18px}.pantry .doors button::before{inset:8px 12px}.pantry .doors button::after{width:7px;height:7px;right:2.500px}
+ .pantry .doors b{display:block;font-size:19px}.pantry .doors small{display:block;margin:2px 0 0}.pantry .doors .v{width:44px;height:44px;margin-top:9px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
