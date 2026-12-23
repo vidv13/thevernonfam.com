@@ -89,8 +89,8 @@ const WEEK = [
   ["mon","Mon","Monday",21,"turkey-taco-skillet"],
   ["tue","Tue","Tuesday",22,"white-bean-chicken-alfredo"],
   ["wed","Wed","Wednesday",23,"air-fryer-chicken-tenders"],
-  ["thu","Thu","Thursday",24,null,"Christmas Eve at Grandma’s","Before you leave: move Saturday’s chicken thighs to the fridge to thaw."],
-  ["fri","Fri","Friday",25,null,"Christmas Day at Grandma’s","No cooking tonight."],
+  ["thu","Thu","Thursday",24,null,"Christmas Eve at DD and Papa’s","Before you leave: move Saturday’s chicken thighs to the fridge to thaw."],
+  ["fri","Fri","Friday",25,null,"Christmas Day at DD and Papa’s","No cooking tonight."],
   ["sat","Sat","Saturday",26,"slow-cooker-smothered-chicken"],
   ["sun","Sun","Sunday",27,"creamy-chicken-enchilada-soup"]
 ].map(([id, short, name, date, slug, away, todo]) => ({ id, short, name, date, slug, away, todo }));
@@ -102,4 +102,4 @@ const SHOP = {
   "Shelf": ["4 cups dry brown rice","1 lb whole-wheat pasta","4 cans black beans","2 cans cannellini beans","1 can diced tomatoes","12 cups chicken broth","2 cups salsa","2 cups almond flour","Cornstarch","Olive oil spray","Ranch"]
 };
 const STAPLES = "Olive oil, butter, salt, pepper, chili powder, cumin, garlic powder, paprika, smoked paprika and dried thyme.";
-const TIPS = ["Buy rotisserie chicken close to when you need it: Monday for Tuesday’s Alfredo, and Saturday or Sunday for Sunday’s soup.","Wednesday: start the sweet potatoes first, since the tenders cook in batches.","Thursday morning: move Saturday’s chicken thighs to the fridge before heading to Grandma’s."];
+const TIPS = ["Buy rotisserie chicken close to when you need it: Monday for Tuesday’s Alfredo, and Saturday or Sunday for Sunday’s soup.","Wednesday: start the sweet potatoes first, since the tenders cook in batches.","Thursday morning: move Saturday’s chicken thighs to the fridge before heading to DD and Papa’s."];
