@@ -1,1 +1,12 @@
 .DS_Store
+
+# Claude Code: local state, memory, metrics, prompts stay local.
+# Only shared project config is committed.
+.claude/*
+!.claude/settings.json
+!.claude/commands/
+!.claude/agents/
+!.claude/skills/
+
+# dev-team plugin reports
+.dev-team-reports/
